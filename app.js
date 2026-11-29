@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.62 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.63 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.62';
+  const APP_VERSION = '2.1.63';
 
   function start(BOOT) {
 
@@ -87,7 +87,7 @@
     { id: 'w6_sat', date: '2026-11-21', dow: 'Sat', short: '11/21', title: 'Tempo Conditioning', subtitle: 'Skipped · family trip in AZ (Peoria / Mom care)', type: 'conditioning' },
     { id: 'w6_sun', date: '2026-11-22', dow: 'Sun', short: '11/22', title: 'Tempo Conditioning', subtitle: 'Skipped · travel day PHX→SFO (UA 2449) · AM weigh-in 239.4 lb at home', type: 'conditioning' },
   ];
-  // Phase 6 Week 7 (Mon Nov 23–Sun Nov 29, 2026). Ids prefixed w7_. Mon FB1 partial: squat top 152 kg (335 lb), presumably 3 reps (unconfirmed); back-off 1 124.7 kg (275 lb); back-off 2 and accessories pending; Garmin 25179727838. Tue Easy Conditioning done (run option, treadmill 0%): LB 3.21 mi / 5.17 km in 50:07, HR 127/142, G 25190971876. AM weigh-in Wed 11/25: 241.2 lb (109.4 kg) at 7:00 AM PT; 7-day AM average 240.3 from 2 readings. Wed FB2 done (D skipped): press 3RM 83.9 kg (185 lb) × 3 (hard, ties 10/14 KPI); back-offs 70.3 kg (155 lb) × 3, twice (set 2 assumed); lunges 3 sets @ 18.1 kg (40 lb) DBs (reps NR); chins/dips 3 × 8 BW; curls 27.2 kg × 5/7/7; pushdowns 22.7 kg × 10, then 25 kg × 10, × 10. Garmin pending (started ~3:50–4:00 PM PT). Thu Interval Conditioning done (7 of 8 × 400 m, treadmill 0%): reps 1–5 at 7.9 mph (1:53/400 m, computed from belt speed), reps 6–7 at 7.7 mph (1:56/400 m); LB 7.86 mph (4:45/km, 7:38/mi) over 7 × 400 m in 13:17. Garmin work laps included pre-rep rest; G 25209122991 totals unchanged (5.35 km, 52:56, HR 145/189, 681 kcal). AM weigh-in Sun 11/29: 243.7 lb (110.5 kg); 7-day AM average 242.45 from 2 readings (11/25 241.2 and 11/29). +2.5 lb vs Wed 11/25. The 11/22 239.4 reading is now outside the 11/23–11/29 window. Sat–Sun sessions still await screenshots (no Sat 11/28 workout logged); Fri is the typical rest day.
+  // Phase 6 Week 7 (Mon Nov 23–Sun Nov 29, 2026). Ids prefixed w7_. Mon FB1 partial: squat top 152 kg (335 lb), presumably 3 reps (unconfirmed); back-off 1 124.7 kg (275 lb); back-off 2 and accessories pending; Garmin 25179727838. Tue Easy Conditioning done (run option, treadmill 0%): LB 3.21 mi / 5.17 km in 50:07, HR 127/142, G 25190971876. AM weigh-in Wed 11/25: 241.2 lb (109.4 kg) at 7:00 AM PT; 7-day AM average 240.3 from 2 readings. Wed FB2 done (D skipped): press 3RM 83.9 kg (185 lb) × 3 (hard, ties 10/14 KPI); back-offs 70.3 kg (155 lb) × 3, twice (set 2 assumed); lunges 3 sets @ 18.1 kg (40 lb) DBs (reps NR); chins/dips 3 × 8 BW; curls 27.2 kg × 5/7/7; pushdowns 22.7 kg × 10, then 25 kg × 10, × 10. Garmin pending (started ~3:50–4:00 PM PT). Thu Interval Conditioning done (7 of 8 × 400 m, treadmill 0%): reps 1–5 at 7.9 mph (1:53/400 m, computed from belt speed), reps 6–7 at 7.7 mph (1:56/400 m); LB 7.86 mph (4:45/km, 7:38/mi) over 7 × 400 m in 13:17. Garmin work laps included pre-rep rest; G 25209122991 totals unchanged (5.35 km, 52:56, HR 145/189, 681 kcal). AM weigh-in Sun 11/29: 243.7 lb (110.5 kg); 7-day AM average 242.45 from 2 readings (11/25 241.2 and 11/29). +2.5 lb vs Wed 11/25. The 11/22 239.4 reading is now outside the 11/23–11/29 window. Sun 11/29 Tempo Conditioning done (run option, treadmill 0%): LB 8:02/km (12:55/mi, 4.64 mph) over 24 min of work, Garmin 5.42 km / 3.37 mi in 47:24, HR 137/156, G 25239124498. No Garmin activities on Fri 11/27 (typical rest) or Sat 11/28 (no session logged).
   const WEEK7 = [
     { id: 'w7_mon', date: '2026-11-23', dow: 'Mon', short: '11/23', title: 'Full Body 1', subtitle: 'Squat Focused · Partial · top 152 kg (335 lb), presumably 3 reps (unconfirmed) · back-off 1 124.7 kg (275 lb) · back-off 2 and accessories pending · Garmin strength 36:41 · HR 92/130 · 219 kcal · G 25179727838', type: 'strength' },
     { id: 'w7_tue', date: '2026-11-24', dow: 'Tue', short: '11/24', title: 'Easy Conditioning', subtitle: '✓ Done 11/24 · treadmill 0% · LB 3.21 mi / 5.17 km in 50:07 · 15:37/mi · 9:42/km · HR 127/142 · Z1 7:32 · Z2 40:48 · Z3 1:30 · 523 kcal · G 25190971876', type: 'conditioning' },
@@ -95,7 +95,7 @@
     { id: 'w7_thu', date: '2026-11-26', dow: 'Thu', short: '11/26', title: 'Interval Conditioning', subtitle: '✓ Done 11/26 · treadmill 0% · 7 of 8 × 400 m · LB 7.86 mph (4:45/km, 7:38/mi) in 13:17 · reps 1–5 @ 7.9 mph (1:53) · reps 6–7 @ 7.7 mph (1:56) · Garmin 5.35 km / 3.32 mi · 52:56 · HR 145/189 · Z1 4:13 · Z2 19:10 · Z3 14:18 · Z4 8:31 · Z5 6:15 · 681 kcal · G 25209122991', type: 'conditioning' },
     { id: 'w7_fri', date: '2026-11-27', dow: 'Fri', short: '11/27', title: 'Rest', subtitle: 'Typical rest day', type: 'rest' },
     { id: 'w7_sat', date: '2026-11-28', dow: 'Sat', short: '11/28', title: 'Tempo Conditioning', subtitle: 'Session added once the app screenshot comes in', type: 'conditioning' },
-    { id: 'w7_sun', date: '2026-11-29', dow: 'Sun', short: '11/29', title: 'Tempo Conditioning', subtitle: 'Session added once the app screenshot comes in · AM weigh-in 243.7 lb (110.5 kg) · 7-day AM avg 242.45 from 2 readings (11/25, 11/29)', type: 'conditioning' },
+    { id: 'w7_sun', date: '2026-11-29', dow: 'Sun', short: '11/29', title: 'Tempo Conditioning', subtitle: '✓ Done 11/29 · treadmill 0% · LB 8:02/km (12:55/mi, 4.64 mph) over 24 min · Garmin 5.42 km / 3.37 mi · 47:24 · HR 137/156 · Z1 2:25 · Z2 15:43 · Z3 28:46 · 588 kcal · AM weigh-in 243.7 lb · G 25239124498', type: 'conditioning' },
   ];
   WEEK.forEach(d => { d.week = 1; });
   WEEK2.forEach(d => { d.week = 2; });
@@ -1780,15 +1780,60 @@
     ],
   };
 
-  ['w7_sat', 'w7_sun'].forEach(id => {
+  ['w7_sat'].forEach(id => {
     SESSIONS[id] = {
       name: 'Awaiting screenshots',
       blocks: [{
-        id: 'tbd', title: 'Session not added yet', meta: 'Added once the coach app screenshot comes in · notes only for now',
+        id: 'tbd', title: 'Session not added yet', meta: 'Added once the coach app screenshot comes in · notes only for now · no Garmin activity on 11/28',
         sets: [{ id: 'tbd1', label: 'Notes', fields: ['notes'] }],
       }],
     };
   });
+
+  // Sun 11/29 · Week 7 Tempo Conditioning (Run Option). Treadmill 0%. Garmin 25239124498.
+  SESSIONS.w7_sun = {
+    name: 'Tempo Conditioning',
+    modality: true,
+    duration: 'Done 11/29 · treadmill 0% · start 10:25 AM PT · 5.42 km / 3.37 mi · 47:24 · moving 45:02 · HR 137/156 · LB 8:02/km (12:55/mi, 4.64 mph) over 24 min · AM weigh-in 243.7 lb · G 25239124498',
+    blocksRun: [
+      {
+        id: 'wu', title: 'A. Tempo Conditioning (Run Option) · Easy Run', meta: '✓ Done 11/29 · 10:00 · 1.154 km · 8:40/km (13:57/mi) · HR 121/129',
+        cues: 'Done 11/29 on a treadmill at 0% incline, start 10:25 AM PT. Garmin laps 1–2 are the 10 min easy: 1.00 km in 8:41 (HR 120/129) + 0.154 km in 1:19 (HR 126/129). Combined 1.154 km in 10:00 · 8:40/km (13:57/mi, 4.30 mph) · HR 121 avg / 129 max (Z2). A 1:26 pause fell inside the first km (lap 1 elapsed 10:07 vs duration 8:41); session elapsed is 48:50 vs duration 47:24.',
+        sets: [
+          { id: 'wu10', label: '10 min easy · done 10:00 · 1.154 km · 8:40/km (13:57/mi) · HR 121/129', fields: ['distance', 'time', 'avgHr', 'notes'] },
+        ],
+      },
+      {
+        id: 'tempo', title: 'Tempo Run', meta: '✓ Done 11/29 · 10 / 8 / 6 min · LB 8:02/km (12:55/mi, 4.64 mph) · work HR 141/143/144 (Z3)',
+        cues: 'Prescription: 10 / 8 / 6 min at a comfortable moderate effort with 90 s easy jog between. Garmin work blocks (wkt steps) landed exactly on 10:00 / 8:00 / 6:00. Tempo 1 (laps 3–4): 1.287 km in 10:00 · 7:46/km (12:30/mi, 4.80 mph) · HR 141/156. Jog 1 (lap 5, REST): 1:32 (planned 90 s) · 84 m · 18:06/km · HR 130/150 · moving 1:05. Tempo 2 (lap 6): 0.976 km in 8:00 · 8:12/km (13:12/mi, 4.55 mph) · HR 143/156. Jog 2 (lap 7, REST): 1:47 (planned 90 s) · 26 m · mostly standing (moving 0:15) · HR 134/152. Tempo 3 (lap 8): 0.726 km in 6:00 · 8:16/km (13:18/mi, 4.51 mph) · HR 144/154. Leaderboard is average pace over the 24 min of work only: 2.989 km / 1.86 mi in 24:00 = 8:02/km (12:55/mi, 4.64 mph). All three work averages were in Z3 (139–158): 141 / 143 / 144; maxes 156 / 156 / 154 stayed in Z3 (under the 158 cap).',
+        sets: [
+          { id: 't1', label: 'Tempo 1 · done 10:00 · 1.287 km · 7:46/km (12:30/mi, 4.80 mph) · HR 141/156', fields: ['distance', 'time', 'avgHr', 'notes'] },
+          { id: 'tr1', label: 'Easy jog 90 s · done 1:32 · 84 m · 18:06/km · HR 130/150', fields: ['time', 'notes'] },
+          { id: 't2', label: 'Tempo 2 · done 8:00 · 0.976 km · 8:12/km (13:12/mi, 4.55 mph) · HR 143/156', fields: ['distance', 'time', 'avgHr', 'notes'] },
+          { id: 'tr2', label: 'Easy jog 90 s · done 1:47 · 26 m · mostly standing (moving 0:15) · HR 134/152', fields: ['time', 'notes'] },
+          { id: 't3', label: 'Tempo 3 · done 6:00 · 0.726 km · 8:16/km (13:18/mi, 4.51 mph) · HR 144/154', fields: ['distance', 'time', 'avgHr', 'notes'] },
+          { id: 'lb', label: 'Leaderboard · 8:02/km (12:55/mi, 4.64 mph) · 2.989 km / 1.86 mi in 24:00', fields: ['time', 'notes'] },
+        ],
+      },
+      {
+        id: 'cd', title: 'Cool Down', meta: '✓ Done 11/29 · 10:00 · 1.156 km · 8:39/km (13:55/mi) · HR 142/154',
+        cues: 'Garmin laps 9–10 are the 10 min easy: 1.00 km in 8:39 (HR 142/154) + 0.156 km in 1:21 (HR 142/145). Combined 1.156 km in 10:00 · 8:39/km (13:55/mi, 4.31 mph) · HR 142 avg / 154 max (still Z3, not fully easy Z2). Tiny end lap 7 m / 5 s, HR 138/140.',
+        sets: [{ id: 'cd10', label: 'Cool-down · done 10:00 · 1.156 km · 8:39/km (13:55/mi) · HR 142/154', fields: ['distance', 'time', 'avgHr', 'notes'] }],
+      },
+      {
+        id: 'g', title: 'Garmin totals', meta: '5.42 km / 3.37 mi · 47:24 · moving 45:02 · HR 137/156 · 588 kcal · G 25239124498',
+        cues: 'Session totals: 5.42 km / 3.37 mi, total 47:24, moving 45:02, elapsed 48:50 (1:26 pause in the warm-up), overall 8:45/km (14:05/mi, 4.26 mph), HR avg 137 / max 156, 588 kcal, +2 m. Coach zones (Z1 100–118, Z2 119–138, Z3 139–158, Z4 159–178, Z5 179+; Garmin zone boundaries already match): Z1 2:25 · Z2 15:43 · Z3 28:46 · Z4/Z5 0, plus 0:30 below 100. AM weigh-in 243.7 lb (110.5 kg); 7-day AM average 242.45 from 2 readings.',
+        sets: [{ id: 'gt', label: 'Totals · 5.42 km / 3.37 mi · 47:24 · HR 137/156 · Z1 2:25 · Z2 15:43 · Z3 28:46 · 588 kcal', fields: ['distance', 'time', 'avgHr', 'notes'] }],
+      },
+    ],
+    blocksRow: [
+      {
+        id: 'alt_row', title: 'B. Tempo Conditioning (Row Option) · alternative', meta: 'Not used · he ran',
+        cues: 'The run option was used on the treadmill at 0%. No row-option details were provided, and none are invented.',
+        sets: [{ id: 'altr1', label: 'Notes', fields: ['notes'] }],
+      },
+    ],
+  };
 
   SESSIONS.w7_fri = {
     name: 'Rest',
