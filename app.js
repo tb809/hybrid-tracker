@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.63 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.64 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.63';
+  const APP_VERSION = '2.1.64';
 
   function start(BOOT) {
 
@@ -97,6 +97,11 @@
     { id: 'w7_sat', date: '2026-11-28', dow: 'Sat', short: '11/28', title: 'Tempo Conditioning', subtitle: 'Session added once the app screenshot comes in', type: 'conditioning' },
     { id: 'w7_sun', date: '2026-11-29', dow: 'Sun', short: '11/29', title: 'Tempo Conditioning', subtitle: '✓ Done 11/29 · treadmill 0% · LB 8:02/km (12:55/mi, 4.64 mph) over 24 min · Garmin 5.42 km / 3.37 mi · 47:24 · HR 137/156 · Z1 2:25 · Z2 15:43 · Z3 28:46 · 588 kcal · AM weigh-in 243.7 lb · G 25239124498', type: 'conditioning' },
   ];
+
+  // Phase 6 Week 8 (Mon Nov 30–Sun Dec 6, 2026). Ids prefixed w8_. Mon FB1 partial: warmup done, squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed from Terry's reply; B–D skipped (before-work time limit; Terry said B–E, card lists A–D only). Garmin not synced yet at log time. Tue–Sun not added yet (no cards; not inventing them).
+  const WEEK8 = [
+    { id: 'w8_mon', date: '2026-11-30', dow: 'Mon', short: '11/30', title: 'Full Body 1', subtitle: 'Squat Focused · Partial · warmup done · squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed · B–D skipped (before-work time limit) · Garmin not synced yet', type: 'strength' },
+  ];
   WEEK.forEach(d => { d.week = 1; });
   WEEK2.forEach(d => { d.week = 2; });
   WEEK3.forEach(d => { d.week = 3; });
@@ -104,6 +109,7 @@
   WEEK5.forEach(d => { d.week = 5; });
   WEEK6.forEach(d => { d.week = 6; });
   WEEK7.forEach(d => { d.week = 7; });
+  WEEK8.forEach(d => { d.week = 8; });
   const WEEKS = {
     1: { label: 'Week 1', range: 'Oct 11–17, 2026', days: WEEK },
     2: { label: 'Week 2', range: 'Oct 19–25, 2026', days: WEEK2 },
@@ -112,8 +118,9 @@
     5: { label: 'Week 5', range: 'Nov 9–15, 2026', days: WEEK5 },
     6: { label: 'Week 6', range: 'Nov 16–22, 2026', days: WEEK6 },
     7: { label: 'Week 7', range: 'Nov 23–29, 2026', days: WEEK7 },
+    8: { label: 'Week 8', range: 'Nov 30–Dec 6, 2026', days: WEEK8 },
   };
-  const ALL_DAYS = WEEK.concat(WEEK2, WEEK3, WEEK4, WEEK5, WEEK6, WEEK7);
+  const ALL_DAYS = WEEK.concat(WEEK2, WEEK3, WEEK4, WEEK5, WEEK6, WEEK7, WEEK8);
 
   // Terry shifted: Thu Oct 15 → Interval / TT session (not calendar Deadlift day)
   const DEFAULT_SESSION_FOR_TODAY = 'wed';
@@ -1846,6 +1853,48 @@
   };
 
 
+
+  // —— Week 8 sessions ——
+  // Mon 11/30 · Week 8 Full Body 1 (Squat Focused). Partial: warmup done, squat 3 × 2 @ 152 kg (335 lb); B–D skipped (before-work time limit). Garmin not synced yet.
+  SESSIONS.w8_mon = cloneSession('w2_mon');
+  (function () {
+    const s = SESSIONS.w8_mon;
+    const b = id => s.blocks.find(x => x.id === id);
+    s.duration = 'Partial · warmup done · squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed from Terry\'s reply · B–D skipped (before-work time limit) · Garmin not synced yet';
+    const wu = b('wu');
+    wu.meta = 'Done · circuit · repeat 2x · 1 min bike · 10/10 split stance lunges · 6 reps 90/90 hip switches';
+    wu.cues = 'From the Marchon app screenshot (Terry 11/30): 1 min bike, 10/10 split stance lunges, 6 reps 90/90 hip switches, repeat 2x. Warm-up was done. Garmin not synced yet at log time.';
+    wu.sets.forEach((x, i) => { x.label = 'Round ' + (i + 1) + ' · done · bike 1 min · lunges 10/10 · 90/90 hip switches x6'; });
+    const bs = b('bs');
+    bs.sets = bs.sets.slice(0, 3);
+    bs.meta = 'Partial · straight sets · 3 × 2 @ 152 kg (335 lb) · 2 min rest · all sets at 335 assumed from Terry\'s reply';
+    bs.cues = 'From the Marchon app screenshot (Terry 11/30): straight sets, 3 sets of 2 reps, 2 min rest, at about 3RM weight. Actuals: 3 × 2 @ 152 kg (335 lb). All three sets at 335 is assumed from Terry\'s reply "335"; per-set loads were not listed separately. That load matches last Monday\'s (11/23) top set of 335 lb. The 11/23 top set remains unconfirmed as a 3RM, so this is logged as 3 × 2 at 152 kg (335 lb), not as a confirmed 3RM. B–D were skipped because of a before-work time limit (Terry said B–E; this week\'s card lists A–D only, with no E). Garmin not synced yet at log time.';
+    bs.sets[0].label = 'Set 1 · done 2 @ 152 kg (335 lb) · assumed from Terry\'s reply';
+    bs.sets[1].label = 'Set 2 · done 2 @ 152 kg (335 lb) · assumed from Terry\'s reply';
+    bs.sets[2].label = 'Set 3 · done 2 @ 152 kg (335 lb) · assumed from Terry\'s reply';
+    const pp = b('pp');
+    pp.meta = 'Skipped 11/30 (before-work time limit) · superset · 3 sets · Weighted Push Up 5–8 · Cable Seated Row 5–8';
+    pp.cues = 'Skipped 11/30 because of a before-work time limit. From the Marchon app screenshot: 3 supersets of weighted push-up 5–8 and cable seated row 5–8. No loads or reps were logged, and none are invented.';
+    pp.sets.forEach((x) => {
+      if (x.id.startsWith('pu')) x.label = x.id.replace('pu', 'Weighted Push Up ') + ' · 5–8 · skipped';
+      if (x.id.startsWith('csr')) x.label = x.id.replace('csr', 'Cable Seated Row ') + ' · 5–8 · skipped';
+    });
+    const gl = b('gl');
+    gl.meta = 'Skipped 11/30 (before-work time limit) · Barbell Hip Thrust · 3 × 6–8';
+    gl.cues = 'Skipped 11/30 because of a before-work time limit. From the Marchon app screenshot: barbell hip thrust, 3 sets of 6–8. No loads or reps were logged, and none are invented.';
+    gl.sets.forEach((x, i) => { x.label = 'Hip Thrust ' + (i + 1) + ' · 6–8 · skipped'; });
+    const fin = b('fin');
+    fin.meta = 'Skipped 11/30 (before-work time limit) · circuit · repeat 3x · EZ-bar preacher curl 5–10 · cable rope pushdown 5–10 · cable rope crunch 5–10';
+    fin.cues = 'Skipped 11/30 because of a before-work time limit. From the Marchon app screenshot: 3 rounds of EZ-bar preacher curl 5–10, cable rope pushdown 5–10, and cable rope crunch 5–10. Terry said B–E were skipped; this week\'s card lists A–D only, with no E. No loads or reps were logged, and none are invented.';
+    fin.sets.forEach(x => {
+      x.label = x.label
+        .replace('Ez Bar Preacher Curl · 10–15', 'EZ-bar preacher curl · 5–10 · skipped')
+        .replace('Cable Rope Push Down · 10–15', 'Cable rope pushdown · 5–10 · skipped')
+        .replace('Rope Cable Crunch · 10–15', 'Cable rope crunch · 5–10 · skipped');
+    });
+  })();
+
+
   // Week 2 Mon 10/19 actuals (applied after later weeks clone the w2_mon template).
   (function () {
     const s = SESSIONS.w2_mon;
@@ -1894,10 +1943,10 @@
   let selectedSessionId = (TODAY_DAY && state.todayOverrideDate !== REAL_TODAY) ? TODAY_DAY.id : (
     (state.todayOverrideSession && SESSIONS[state.todayOverrideSession]) ? state.todayOverrideSession : (
     REAL_TODAY === '2026-10-15' ? DEFAULT_SESSION_FOR_TODAY :
-    (TODAY_DAY || {}).id || (REAL_TODAY >= WEEK7[0].date ? WEEK7[0].id : REAL_TODAY >= WEEK6[0].date ? WEEK6[0].id : REAL_TODAY >= WEEK5[0].date ? WEEK5[0].id : REAL_TODAY >= WEEK4[0].date ? WEEK4[0].id : REAL_TODAY >= WEEK3[0].date ? WEEK3[0].id : REAL_TODAY >= WEEK2[0].date ? WEEK2[0].id : DEFAULT_SESSION_FOR_TODAY)
+    (TODAY_DAY || {}).id || (REAL_TODAY >= WEEK8[0].date ? WEEK8[0].id : REAL_TODAY >= WEEK7[0].date ? WEEK7[0].id : REAL_TODAY >= WEEK6[0].date ? WEEK6[0].id : REAL_TODAY >= WEEK5[0].date ? WEEK5[0].id : REAL_TODAY >= WEEK4[0].date ? WEEK4[0].id : REAL_TODAY >= WEEK3[0].date ? WEEK3[0].id : REAL_TODAY >= WEEK2[0].date ? WEEK2[0].id : DEFAULT_SESSION_FOR_TODAY)
   ));
   function dayFor(id) { return ALL_DAYS.find(d => d.id === id); }
-  let selectedWeek = (dayFor(selectedSessionId) || {}).week || 7;
+  let selectedWeek = (dayFor(selectedSessionId) || {}).week || 8;
   function weightUnitFor(sessionId) { return (SESSIONS[sessionId] && SESSIONS[sessionId].weightUnit) || 'lb'; }
   function kgToLbLabel(v) {
     const n = parseNum(v);
@@ -2691,7 +2740,7 @@
 
   // —— Targets / prefill ——
   // Week 2 sessions → the Week 1 session they repeat (for "last week's load" prefill)
-  const PREV_SESSION = { w2_mon: 'sun', w2_tue: 'mon', w2_wed: 'tue', w2_fri: 'thu', w2_thu: 'wed', w2_sat: 'fri', w3_mon: 'w2_mon', w3_wed: 'w2_wed', w4_mon: 'w3_mon', w4_tue: 'w3_tue', w4_wed: 'w3_wed', w4_fri: 'w3_thu', w4_sun: 'w3_sat', w5_mon: 'w4_mon', w5_tue: 'w4_tue', w5_wed: 'w4_wed', w5_thu: 'w4_fri', w5_sat: 'w4_sun', w6_mon: 'w5_mon', w7_mon: 'w6_mon', w7_tue: 'w6_tue', w7_wed: 'w6_wed' };
+  const PREV_SESSION = { w2_mon: 'sun', w2_tue: 'mon', w2_wed: 'tue', w2_fri: 'thu', w2_thu: 'wed', w2_sat: 'fri', w3_mon: 'w2_mon', w3_wed: 'w2_wed', w4_mon: 'w3_mon', w4_tue: 'w3_tue', w4_wed: 'w3_wed', w4_fri: 'w3_thu', w4_sun: 'w3_sat', w5_mon: 'w4_mon', w5_tue: 'w4_tue', w5_wed: 'w4_wed', w5_thu: 'w4_fri', w5_sat: 'w4_sun', w6_mon: 'w5_mon', w7_mon: 'w6_mon', w7_tue: 'w6_tue', w7_wed: 'w6_wed', w8_mon: 'w7_mon' };
 
   function setStem(setId) { return String(setId).replace(/\d+$/, ''); }
 
