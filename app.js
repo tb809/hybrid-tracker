@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.64 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.65 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.64';
+  const APP_VERSION = '2.1.65';
 
   function start(BOOT) {
 
@@ -98,9 +98,9 @@
     { id: 'w7_sun', date: '2026-11-29', dow: 'Sun', short: '11/29', title: 'Tempo Conditioning', subtitle: '✓ Done 11/29 · treadmill 0% · LB 8:02/km (12:55/mi, 4.64 mph) over 24 min · Garmin 5.42 km / 3.37 mi · 47:24 · HR 137/156 · Z1 2:25 · Z2 15:43 · Z3 28:46 · 588 kcal · AM weigh-in 243.7 lb · G 25239124498', type: 'conditioning' },
   ];
 
-  // Phase 6 Week 8 (Mon Nov 30–Sun Dec 6, 2026). Ids prefixed w8_. Mon FB1 partial: warmup done, squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed from Terry's reply; B–D skipped (before-work time limit; Terry said B–E, card lists A–D only). Garmin not synced yet at log time. Tue–Sun not added yet (no cards; not inventing them).
+  // Phase 6 Week 8 (Mon Nov 30–Sun Dec 6, 2026). Ids prefixed w8_. Mon FB1 partial: warmup done, squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed from Terry's reply; B–D skipped (before-work time limit; Terry said B–E, card lists A–D only). Garmin 25247173016 47.7 min HR 92/127 237 kcal at log time. Tue–Sun not added yet (no cards; not inventing them).
   const WEEK8 = [
-    { id: 'w8_mon', date: '2026-11-30', dow: 'Mon', short: '11/30', title: 'Full Body 1', subtitle: 'Squat Focused · Partial · warmup done · squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed · B–D skipped (before-work time limit) · Garmin not synced yet', type: 'strength' },
+    { id: 'w8_mon', date: '2026-11-30', dow: 'Mon', short: '11/30', title: 'Full Body 1', subtitle: 'Squat Focused · Partial · warmup done · squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed · B–D skipped (before-work time limit) · Garmin 47.7 min · HR 92/127 · 237 kcal · G 25247173016', type: 'strength' },
   ];
   WEEK.forEach(d => { d.week = 1; });
   WEEK2.forEach(d => { d.week = 2; });
@@ -1855,20 +1855,20 @@
 
 
   // —— Week 8 sessions ——
-  // Mon 11/30 · Week 8 Full Body 1 (Squat Focused). Partial: warmup done, squat 3 × 2 @ 152 kg (335 lb); B–D skipped (before-work time limit). Garmin not synced yet.
+  // Mon 11/30 · Week 8 Full Body 1 (Squat Focused). Partial: warmup done, squat 3 × 2 @ 152 kg (335 lb); B–D skipped (before-work time limit). Garmin 25247173016: Strength, 47.7 min, HR 92/127, 237 kcal.
   SESSIONS.w8_mon = cloneSession('w2_mon');
   (function () {
     const s = SESSIONS.w8_mon;
     const b = id => s.blocks.find(x => x.id === id);
-    s.duration = 'Partial · warmup done · squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed from Terry\'s reply · B–D skipped (before-work time limit) · Garmin not synced yet';
+    s.duration = 'Partial · warmup done · squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed from Terry\'s reply · B–D skipped (before-work time limit) · Garmin 47.7 min · HR 92/127 · 237 kcal · G 25247173016';
     const wu = b('wu');
     wu.meta = 'Done · circuit · repeat 2x · 1 min bike · 10/10 split stance lunges · 6 reps 90/90 hip switches';
-    wu.cues = 'From the Marchon app screenshot (Terry 11/30): 1 min bike, 10/10 split stance lunges, 6 reps 90/90 hip switches, repeat 2x. Warm-up was done. Garmin not synced yet at log time.';
+    wu.cues = 'From the Marchon app screenshot (Terry 11/30): 1 min bike, 10/10 split stance lunges, 6 reps 90/90 hip switches, repeat 2x. Warm-up was done. Garmin G 25247173016 logged.';
     wu.sets.forEach((x, i) => { x.label = 'Round ' + (i + 1) + ' · done · bike 1 min · lunges 10/10 · 90/90 hip switches x6'; });
     const bs = b('bs');
     bs.sets = bs.sets.slice(0, 3);
     bs.meta = 'Partial · straight sets · 3 × 2 @ 152 kg (335 lb) · 2 min rest · all sets at 335 assumed from Terry\'s reply';
-    bs.cues = 'From the Marchon app screenshot (Terry 11/30): straight sets, 3 sets of 2 reps, 2 min rest, at about 3RM weight. Actuals: 3 × 2 @ 152 kg (335 lb). All three sets at 335 is assumed from Terry\'s reply "335"; per-set loads were not listed separately. That load matches last Monday\'s (11/23) top set of 335 lb. The 11/23 top set remains unconfirmed as a 3RM, so this is logged as 3 × 2 at 152 kg (335 lb), not as a confirmed 3RM. B–D were skipped because of a before-work time limit (Terry said B–E; this week\'s card lists A–D only, with no E). Garmin not synced yet at log time.';
+    bs.cues = 'From the Marchon app screenshot (Terry 11/30): straight sets, 3 sets of 2 reps, 2 min rest, at about 3RM weight. Actuals: 3 × 2 @ 152 kg (335 lb). All three sets at 335 is assumed from Terry\'s reply "335"; per-set loads were not listed separately. That load matches last Monday\'s (11/23) top set of 335 lb. The 11/23 top set remains unconfirmed as a 3RM, so this is logged as 3 × 2 at 152 kg (335 lb), not as a confirmed 3RM. B–D were skipped because of a before-work time limit (Terry said B–E; this week\'s card lists A–D only, with no E). Garmin G 25247173016 logged.';
     bs.sets[0].label = 'Set 1 · done 2 @ 152 kg (335 lb) · assumed from Terry\'s reply';
     bs.sets[1].label = 'Set 2 · done 2 @ 152 kg (335 lb) · assumed from Terry\'s reply';
     bs.sets[2].label = 'Set 3 · done 2 @ 152 kg (335 lb) · assumed from Terry\'s reply';
@@ -1891,6 +1891,11 @@
         .replace('Ez Bar Preacher Curl · 10–15', 'EZ-bar preacher curl · 5–10 · skipped')
         .replace('Cable Rope Push Down · 10–15', 'Cable rope pushdown · 5–10 · skipped')
         .replace('Rope Cable Crunch · 10–15', 'Cable rope crunch · 5–10 · skipped');
+    });
+    s.blocks.push({
+      id: 'g', title: 'Garmin totals', meta: 'Strength · 47:42 · moving 22:49 · HR 92/127 · 237 kcal · G 25247173016',
+      cues: 'Garmin Strength G 25247173016, start 08:14:24 PT (16:14:24 UTC). Total 47:42 (2859.6 s), moving 22:49 (1368.6 s), 237 kcal (active 160, BMR 77), HR avg 92 / max 127. Coach zones (Z1 100–118, Z2 119–138, Z3 139–158, Z4 159–178, Z5 179+) from HR samples: below Z1 (<100) 33.6 min, Z1 11.8 min, Z2 2.3 min, Z3–Z5 0. Garmin zones (Z1 97+, Z2 116+, Z3 136+): Z1 12.1 min, Z2 3.9 min, Z3–Z5 0.',
+      sets: [{ id: 'gt', label: 'Totals · 47:42 · HR 92/127 · below Z1 33.6 min · Z1 11.8 min · Z2 2.3 min · 237 kcal', fields: ['time', 'avgHr', 'notes'] }],
     });
   })();
 
