@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.65 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.66 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.65';
+  const APP_VERSION = '2.1.66';
 
   function start(BOOT) {
 
@@ -98,9 +98,12 @@
     { id: 'w7_sun', date: '2026-11-29', dow: 'Sun', short: '11/29', title: 'Tempo Conditioning', subtitle: '✓ Done 11/29 · treadmill 0% · LB 8:02/km (12:55/mi, 4.64 mph) over 24 min · Garmin 5.42 km / 3.37 mi · 47:24 · HR 137/156 · Z1 2:25 · Z2 15:43 · Z3 28:46 · 588 kcal · AM weigh-in 243.7 lb · G 25239124498', type: 'conditioning' },
   ];
 
-  // Phase 6 Week 8 (Mon Nov 30–Sun Dec 6, 2026). Ids prefixed w8_. Mon FB1 partial: warmup done, squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed from Terry's reply; B–D skipped (before-work time limit; Terry said B–E, card lists A–D only). Garmin 25247173016 47.7 min HR 92/127 237 kcal at log time. Tue–Sun not added yet (no cards; not inventing them).
+  // Phase 6 Week 8 (Mon Nov 30–Sun Dec 6, 2026). Ids prefixed w8_. Mon FB1 partial: warmup done, squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed from Terry's reply; B–D skipped (before-work time limit; Terry said B–E, card lists A–D only). Garmin 25247173016 47.7 min HR 92/127 237 kcal. Thu 12/03 Interval Conditioning done (run option, treadmill 0%): WU 18 min (not 20); 5 × 200 m at 7.9 / 8.0 / 8.0 / 8.0 / assumed 8.0 (unconfirmed) mph; LB 7.98 mph (4:40/km, 7:31/mi) over 1,000 m in 4:40; CD 10 min easy; Garmin not synced yet. Tue 12/01 and Wed 12/02: no session logged, no Garmin activity (not inventing, not marked skipped). Fri–Sun not added yet.
   const WEEK8 = [
     { id: 'w8_mon', date: '2026-11-30', dow: 'Mon', short: '11/30', title: 'Full Body 1', subtitle: 'Squat Focused · Partial · warmup done · squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed · B–D skipped (before-work time limit) · Garmin 47.7 min · HR 92/127 · 237 kcal · G 25247173016', type: 'strength' },
+    { id: 'w8_tue', date: '2026-12-01', dow: 'Tue', short: '12/01', title: 'Not added yet', subtitle: 'No session logged · no Garmin activity on 12/01 · not inventing a workout', type: 'conditioning' },
+    { id: 'w8_wed', date: '2026-12-02', dow: 'Wed', short: '12/02', title: 'Not added yet', subtitle: 'No session logged · no Garmin activity on 12/02 · not inventing a workout', type: 'strength' },
+    { id: 'w8_thu', date: '2026-12-03', dow: 'Thu', short: '12/03', title: 'Interval Conditioning', subtitle: '✓ Done 12/03 · treadmill 0% · WU 18 min (not 20) · 5 × 200 m · LB 7.98 mph (4:40/km, 7:31/mi) · rep 1 @ 7.9 mph (4:43/km) · reps 2–4 @ 8.0 (4:40/km) · rep 5 assumed 8.0, unconfirmed · CD 10 min easy · Garmin not synced yet', type: 'conditioning' },
   ];
   WEEK.forEach(d => { d.week = 1; });
   WEEK2.forEach(d => { d.week = 2; });
@@ -1900,6 +1903,71 @@
   })();
 
 
+
+  ['w8_tue', 'w8_wed'].forEach(id => {
+    const day = id === 'w8_tue' ? 'Tue 12/01' : 'Wed 12/02';
+    SESSIONS[id] = {
+      name: 'Not added yet',
+      duration: 'No session logged. No Garmin activity found for ' + day + '.',
+      blocks: [{
+        id: 'tbd', title: 'Session not added yet', meta: 'No Marchon card received · not inventing a workout · no Garmin activity on ' + day,
+        cues: 'Checked at the 12/03 pull: no Garmin activity for ' + day + ', and nothing is logged in the tracker. Not marked skipped.',
+        sets: [{ id: 'tbd1', label: 'Notes', fields: ['notes'] }],
+      }],
+    };
+  });
+
+  // Thu 12/03 · Week 8 Interval Conditioning (Run Option). Treadmill 0%. Garmin not synced yet.
+  SESSIONS.w8_thu = {
+    name: 'Interval Conditioning',
+    modality: true,
+    duration: 'Done 12/03 · treadmill 0% · WU 18 min (not 20) · 5 × 200 m · LB 7.98 mph (4:40/km, 7:31/mi) over 1,000 m in 4:40 · rep 5 assumed 8.0, unconfirmed · CD 10 min easy · Garmin not synced yet',
+    blocksRun: [
+      {
+        id: 'wu', title: 'A. Interval Conditioning (Run Option) · Easy Run', meta: 'Done 12/03 · 18 min (prescribed 20) · treadmill 0%',
+        cues: 'Done 12/03 on a treadmill at 0% incline. Terry: warm-up was 18 min, not the prescribed 20. Distance, pace, and HR are pending Garmin (not synced yet at log time).',
+        sets: [
+          { id: 'wu18', label: 'Easy warm-up · done 18:00 (prescribed 20) · treadmill 0% · distance/HR pending Garmin', fields: ['time', 'notes'] },
+        ],
+      },
+      {
+        id: 'reps', title: 'Intervals · 5 × 200 m', meta: '✓ Done 12/03 · treadmill 0% · LB 7.98 mph (4:40/km, 7:31/mi) · rep 5 assumed 8.0, unconfirmed',
+        cues: 'From the Marchon app screenshot (Terry 12/03): 5 × 200 m at test pace minus 5–10 s/km (race pace) with 1:30 easy jog rest, then straight into the cooldown. Test pace is 4:49/km (Oct 15 10-min TT), so the target window is 4:39–4:44/km. Coach: 90 s walk/jog recovery only, then straight into the cooldown. Leaderboard is average pace across the five 200 m efforts only (recoveries, warm-up, and cooldown excluded). Treadmill speeds are the source of truth for rep pace; each rep ends when he finishes 200 m; any extra time inside a lap before starting the effort is rest, not run. Actuals (Terry): rep 1 at 7.9 mph (12.71 km/h, 4:43/km, ~7:36/mi), 200 m in 56.6 s (0:57); reps 2–4 at 8.0 mph (12.87 km/h, 4:40/km, 7:30/mi), 200 m in 55.9 s (0:56). Rep 5 speed was not reported; the plan was 8.0, so it is logged as assumed 8.0, unconfirmed. Both 7.9 and 8.0 sit in the 4:39–4:44/km window. Prescribed recoveries are 1:30 easy jog after reps 1–4; actual rest times are pending Garmin. Leaderboard (distance-weighted, all reps 200 m), including the assumed rep 5: 1,000 m in 4:40 (280 s; exactly 280.3 s) = 7.98 mph (12.84 km/h; 4:40/km; 7:31/mi).',
+        sets: [
+          { id: 'r1', label: 'Rep 1 · 200 m · 0:57 (56.6 s) @ 7.9 mph (12.71 km/h, 4:43/km, ~7:36/mi) · computed from belt speed', fields: ['distance', 'time', 'notes'] },
+          { id: 'j1', label: 'Rest 1 · prescribed 1:30 easy jog · actual pending Garmin', fields: ['time', 'notes'] },
+          { id: 'r2', label: 'Rep 2 · 200 m · 0:56 (55.9 s) @ 8.0 mph (12.87 km/h, 4:40/km, 7:30/mi) · computed from belt speed', fields: ['distance', 'time', 'notes'] },
+          { id: 'j2', label: 'Rest 2 · prescribed 1:30 easy jog · actual pending Garmin', fields: ['time', 'notes'] },
+          { id: 'r3', label: 'Rep 3 · 200 m · 0:56 (55.9 s) @ 8.0 mph · computed from belt speed', fields: ['distance', 'time', 'notes'] },
+          { id: 'j3', label: 'Rest 3 · prescribed 1:30 easy jog · actual pending Garmin', fields: ['time', 'notes'] },
+          { id: 'r4', label: 'Rep 4 · 200 m · 0:56 (55.9 s) @ 8.0 mph · computed from belt speed', fields: ['distance', 'time', 'notes'] },
+          { id: 'j4', label: 'Rest 4 · prescribed 1:30 easy jog · actual pending Garmin · then next rep (not cooldown)', fields: ['time', 'notes'] },
+          { id: 'r5', label: 'Rep 5 · 200 m · 0:56 (55.9 s) @ assumed 8.0 mph, unconfirmed (plan was 8.0) · 4:40/km, 7:30/mi', fields: ['distance', 'time', 'notes'] },
+          { id: 'j5', label: 'After rep 5 · no recovery · card says straight into the cooldown', fields: ['notes'] },
+          { id: 'lb', label: 'Leaderboard · 7.98 mph (12.84 km/h; 4:40/km; 7:31/mi) · 5 × 200 m in 4:40 · rep 5 assumed', fields: ['time', 'notes'] },
+        ],
+      },
+      {
+        id: 'cd', title: 'Cool Down', meta: '10 min easy run · reported in chat · Garmin not synced, so not marked cut short',
+        cues: 'Terry: then a 10 min easy cooldown, and he left right after. Garmin has not synced, so this is not marked cut short. Distance, pace, and HR pending Garmin.',
+        sets: [{ id: 'cd10', label: 'Cool-down · 10 min easy run · reported in chat · distance/HR pending Garmin', fields: ['time', 'notes'] }],
+      },
+      {
+        id: 'g', title: 'Garmin totals', meta: 'Not synced yet at log time',
+        cues: 'No 12/03 activity at the morning pull (America/Los_Angeles). Latest Garmin activity is still Mon 11/30 Strength G 25247173016. Totals, start time, HR, kcal, and coach zones will be added once it syncs. Treadmill speeds remain the source of truth for work-rep pace.',
+        sets: [{ id: 'gt', label: 'Totals · pending sync', fields: ['notes'] }],
+      },
+    ],
+    blocksRow: [
+      {
+        id: 'alt_row', title: 'B. Interval Conditioning (Row Option) · alternative', meta: 'Not used · he ran',
+        cues: 'The run option was used on the treadmill at 0%. No row-option details were provided, and none are invented.',
+        sets: [{ id: 'altr1', label: 'Notes', fields: ['notes'] }],
+      },
+    ],
+  };
+
+
   // Week 2 Mon 10/19 actuals (applied after later weeks clone the w2_mon template).
   (function () {
     const s = SESSIONS.w2_mon;
@@ -2745,7 +2813,7 @@
 
   // —— Targets / prefill ——
   // Week 2 sessions → the Week 1 session they repeat (for "last week's load" prefill)
-  const PREV_SESSION = { w2_mon: 'sun', w2_tue: 'mon', w2_wed: 'tue', w2_fri: 'thu', w2_thu: 'wed', w2_sat: 'fri', w3_mon: 'w2_mon', w3_wed: 'w2_wed', w4_mon: 'w3_mon', w4_tue: 'w3_tue', w4_wed: 'w3_wed', w4_fri: 'w3_thu', w4_sun: 'w3_sat', w5_mon: 'w4_mon', w5_tue: 'w4_tue', w5_wed: 'w4_wed', w5_thu: 'w4_fri', w5_sat: 'w4_sun', w6_mon: 'w5_mon', w7_mon: 'w6_mon', w7_tue: 'w6_tue', w7_wed: 'w6_wed', w8_mon: 'w7_mon' };
+  const PREV_SESSION = { w2_mon: 'sun', w2_tue: 'mon', w2_wed: 'tue', w2_fri: 'thu', w2_thu: 'wed', w2_sat: 'fri', w3_mon: 'w2_mon', w3_wed: 'w2_wed', w4_mon: 'w3_mon', w4_tue: 'w3_tue', w4_wed: 'w3_wed', w4_fri: 'w3_thu', w4_sun: 'w3_sat', w5_mon: 'w4_mon', w5_tue: 'w4_tue', w5_wed: 'w4_wed', w5_thu: 'w4_fri', w5_sat: 'w4_sun', w6_mon: 'w5_mon', w7_mon: 'w6_mon', w7_tue: 'w6_tue', w7_wed: 'w6_wed', w8_mon: 'w7_mon', w8_thu: 'w7_thu' };
 
   function setStem(setId) { return String(setId).replace(/\d+$/, ''); }
 
