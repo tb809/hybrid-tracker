@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.66 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.67 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.66';
+  const APP_VERSION = '2.1.67';
 
   function start(BOOT) {
 
@@ -103,7 +103,7 @@
     { id: 'w8_mon', date: '2026-11-30', dow: 'Mon', short: '11/30', title: 'Full Body 1', subtitle: 'Squat Focused · Partial · warmup done · squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed · B–D skipped (before-work time limit) · Garmin 47.7 min · HR 92/127 · 237 kcal · G 25247173016', type: 'strength' },
     { id: 'w8_tue', date: '2026-12-01', dow: 'Tue', short: '12/01', title: 'Not added yet', subtitle: 'No session logged · no Garmin activity on 12/01 · not inventing a workout', type: 'conditioning' },
     { id: 'w8_wed', date: '2026-12-02', dow: 'Wed', short: '12/02', title: 'Not added yet', subtitle: 'No session logged · no Garmin activity on 12/02 · not inventing a workout', type: 'strength' },
-    { id: 'w8_thu', date: '2026-12-03', dow: 'Thu', short: '12/03', title: 'Interval Conditioning', subtitle: '✓ Done 12/03 · treadmill 0% · WU 18 min (not 20) · 5 × 200 m · LB 7.98 mph (4:40/km, 7:31/mi) · rep 1 @ 7.9 mph (4:43/km) · reps 2–4 @ 8.0 (4:40/km) · rep 5 assumed 8.0, unconfirmed · CD 10 min easy · Garmin not synced yet', type: 'conditioning' },
+    { id: 'w8_thu', date: '2026-12-03', dow: 'Thu', short: '12/03', title: 'Interval Conditioning', subtitle: '✓ Done 12/03 · treadmill 0% · WU 18 min (not 20) · 5 × 200 m · LB 7.98 mph (4:40/km, 7:31/mi) · rep 1 @ 7.9 mph (4:43/km) · reps 2–4 @ 8.0 (4:40/km) · rep 5 assumed 8.0, unconfirmed · CD 10 min easy · Garmin 2.83 km / 1.76 mi · 32:34 · HR 134/174 · Z1 2:48 · Z2 21:46 · Z3 3:49 · Z4 3:54 · Z5 0 · 388 kcal · G 25280033438', type: 'conditioning' },
   ];
   WEEK.forEach(d => { d.week = 1; });
   WEEK2.forEach(d => { d.week = 2; });
@@ -1917,15 +1917,15 @@
     };
   });
 
-  // Thu 12/03 · Week 8 Interval Conditioning (Run Option). Treadmill 0%. Garmin not synced yet.
+  // Thu 12/03 · Week 8 Interval Conditioning (Run Option). Treadmill 0%. Garmin 25280033438 synced.
   SESSIONS.w8_thu = {
     name: 'Interval Conditioning',
     modality: true,
-    duration: 'Done 12/03 · treadmill 0% · WU 18 min (not 20) · 5 × 200 m · LB 7.98 mph (4:40/km, 7:31/mi) over 1,000 m in 4:40 · rep 5 assumed 8.0, unconfirmed · CD 10 min easy · Garmin not synced yet',
+    duration: 'Done 12/03 · treadmill 0% · WU 18 min (not 20) · 5 × 200 m · LB 7.98 mph (4:40/km, 7:31/mi) over 1,000 m in 4:40 · rep 5 assumed 8.0, unconfirmed · CD 10 min easy · Garmin 2.83 km · 32:34 · HR 134/174 · 388 kcal · G 25280033438',
     blocksRun: [
       {
         id: 'wu', title: 'A. Interval Conditioning (Run Option) · Easy Run', meta: 'Done 12/03 · 18 min (prescribed 20) · treadmill 0%',
-        cues: 'Done 12/03 on a treadmill at 0% incline. Terry: warm-up was 18 min, not the prescribed 20. Distance, pace, and HR are pending Garmin (not synced yet at log time).',
+        cues: 'Done 12/03 on a treadmill at 0% incline. Terry: warm-up was 18 min, not the prescribed 20. Garmin G 25280033438 total 2.83 km in 32:34 (watch-estimated treadmill distance); warm-up lap 1: 1000 m in 9:15 (9:15/km, 14:53/mi), HR 124/132; lap 2: 981 m, HR 130/133.',
         sets: [
           { id: 'wu18', label: 'Easy warm-up · done 18:00 (prescribed 20) · treadmill 0% · distance/HR pending Garmin', fields: ['time', 'notes'] },
         ],
@@ -1953,9 +1953,9 @@
         sets: [{ id: 'cd10', label: 'Cool-down · 10 min easy run · reported in chat · distance/HR pending Garmin', fields: ['time', 'notes'] }],
       },
       {
-        id: 'g', title: 'Garmin totals', meta: 'Not synced yet at log time',
-        cues: 'No 12/03 activity at the morning pull (America/Los_Angeles). Latest Garmin activity is still Mon 11/30 Strength G 25247173016. Totals, start time, HR, kcal, and coach zones will be added once it syncs. Treadmill speeds remain the source of truth for work-rep pace.',
-        sets: [{ id: 'gt', label: 'Totals · pending sync', fields: ['notes'] }],
+        id: 'g', title: 'Garmin totals', meta: 'Treadmill Running · 2.83 km · 32:34 · moving 23:22 · HR 134/174 · 388 kcal · G 25280033438',
+        cues: 'Garmin Treadmill Running G 25280033438, start 07:05:59 PT (15:05:59 UTC). Total 2.83 km (1.76 mi) in 32:34 elapsed, moving 23:22, 388 kcal, HR avg 134 / max 174 (chest strap). Avg speed 1.449 m/s = 5.21 km/h = 3.24 mph = 11:30/km = 18:31/mi (distance/elapsed); distance/moving = 8:15/km, 13:17/mi. Zones: Z1 2:48, Z2 21:46, Z3 3:49, Z4 3:54, Z5 0:00. Laps (m / s / avg-max HR): 1) 1000/555.1/124-132 warm-up (9:15/km, 14:53/mi); 2) 981/548.8/130-133 (9:19/km, 15:00/mi); 3) 167/59.2/149-165; 4) 2/93.6/137-166 rest; 5) 158/60.4/146-170; 6) 0/99.6/140-170 rest; 7) 158/56.3/145-171; 8) 9/94.1/146-172 rest; 9) 139/55.6/148-174; 10) 12/91.4/148-174 rest; 11) 131/55.9/148-171; 12) 75/184.6/132-174 cooldown tail. Rep laps avg HR 149/146/145/148/148, max 165-174. Garmin treadmill distance is watch-estimated and does not match the treadmill 200 m reps, so treadmill speeds remain the source of truth for rep pace; Garmin adds HR, zones, durations.',
+        sets: [{ id: 'gt', label: 'Totals · 32:34 · 2.83 km · HR 134/174 · Z1 2:48 · Z2 21:46 · Z3 3:49 · Z4 3:54 · 388 kcal', fields: ['time', 'avgHr', 'notes'] }],
       },
     ],
     blocksRow: [
