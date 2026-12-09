@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.68 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.69 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.68';
+  const APP_VERSION = '2.1.69';
 
   function start(BOOT) {
 
@@ -98,9 +98,10 @@
     { id: 'w7_sun', date: '2026-11-29', dow: 'Sun', short: '11/29', title: 'Tempo Conditioning', subtitle: '✓ Done 11/29 · treadmill 0% · LB 8:02/km (12:55/mi, 4.64 mph) over 24 min · Garmin 5.42 km / 3.37 mi · 47:24 · HR 137/156 · Z1 2:25 · Z2 15:43 · Z3 28:46 · 588 kcal · AM weigh-in 243.7 lb · G 25239124498', type: 'conditioning' },
   ];
 
-  // Phase 6 Week 9 (Mon Dec 7-Sun Dec 13, 2026). Ids prefixed w9_. Mon 12/07 Garmin treadmill run G 25326877194, start 7:40 PM PT: 3.33 km / 2.07 mi in 30:05 elapsed (moving 29:50), HR avg 128 / max 142, 346 kcal. Zones Z1 1:31 / Z2 27:21 / Z3 0:59 / Z4 0 / Z5 0. No Marchon card received for Week 9 Monday; not inventing a prescription. By HR this was an easy effort (avg 128 in Z2; easy/base allows low to mid 140s).
+  // Phase 6 Week 9 (Mon Dec 7-Sun Dec 13, 2026). Ids prefixed w9_. Tue 12/08 Garmin Strength Training G 25338351858 (no Marchon card received). Mon 12/07 Garmin treadmill run G 25326877194, start 7:40 PM PT: 3.33 km / 2.07 mi in 30:05 elapsed (moving 29:50), HR avg 128 / max 142, 346 kcal. Zones Z1 1:31 / Z2 27:21 / Z3 0:59 / Z4 0 / Z5 0. No Marchon card received for Week 9 Monday; not inventing a prescription. By HR this was an easy effort (avg 128 in Z2; easy/base allows low to mid 140s).
   const WEEK9 = [
     { id: 'w9_mon', date: '2026-12-07', dow: 'Mon', short: '12/07', title: 'Treadmill run', subtitle: 'Garmin 12/07 · start 7:40 PM PT · 3.33 km / 2.07 mi · 30:05 · moving 29:50 · 9:02/km (14:33/mi, 4.12 mph) · HR 128/142 · Z1 1:31 · Z2 27:21 · Z3 0:59 · Z4 0 · Z5 0 · 346 kcal · G 25326877194 · no Marchon card received', type: 'conditioning' },
+    { id: 'w9_tue', date: '2026-12-08', dow: 'Tue', short: '12/08', title: 'Strength Training', subtitle: 'Garmin 12/08 · start 7:29 PM PT · Strength Training · 44:32 elapsed (moving 21:12) · 10 sets / 75 reps · HR 100/138 · Z1 15:30 · Z2 8:41 · Z3 0:07 · Z4 0 · Z5 0 · 297 kcal · G 25338351858 · exercises/weights not identified · no Marchon card received', type: 'strength' },
   ];
   // Phase 6 Week 8 (Mon Nov 30–Sun Dec 6, 2026). Ids prefixed w8_. Mon FB1 partial: warmup done, squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed from Terry's reply; B–D skipped (before-work time limit; Terry said B–E, card lists A–D only). Garmin 25247173016 47.7 min HR 92/127 237 kcal. Thu 12/03 Interval Conditioning done (run option, treadmill 0%): WU 18 min (not 20); 5 × 200 m at 7.9 / 8.0 / 8.0 / 8.0 / assumed 8.0 (unconfirmed) mph; LB 7.98 mph (4:40/km, 7:31/mi) over 1,000 m in 4:40; CD 10 min easy; Garmin not synced yet. Tue 12/01 and Wed 12/02: no session logged, no Garmin activity (not inventing, not marked skipped). Fri–Sun not added yet.
   const WEEK8 = [
@@ -1990,6 +1991,31 @@
           { id: 'l4', label: 'Lap 4 · 1.00 km · 8:52 · 8:52/km (14:16/mi, 4.21 mph) · HR 135/142', fields: ['distance', 'time', 'avgHr', 'notes'] },
           { id: 'l5', label: 'Lap 5 · 0.25 km · 2:20 · 9:15/km (14:53/mi, 4.03 mph) · HR 136/139', fields: ['distance', 'time', 'avgHr', 'notes'] },
           { id: 'gt', label: 'Totals · 30:05 · 3.33 km / 2.07 mi · 9:02/km (14:33/mi, 4.12 mph) · HR 128/142 · Z1 1:31 · Z2 27:21 · Z3 0:59 · 346 kcal', fields: ['time', 'avgHr', 'notes'] },
+        ],
+      },
+    ],
+  };
+
+  // Tue 12/08 · Week 9 · Garmin Strength Training. No Marchon card received; not inventing a prescription.
+  SESSIONS.w9_tue = {
+    name: 'Strength Training',
+    duration: 'Garmin 12/08 · start 7:29 PM PT · Strength Training · 44:32 elapsed (moving 21:12) · 10 sets / 75 reps · HR 100/138 · Z1 15:30 · Z2 8:41 · Z3 0:07 · Z4 0 · Z5 0 · 297 kcal · G 25338351858 · exercises/weights not identified · no Marchon card received',
+    blocks: [
+      {
+        id: 'g', title: 'Garmin totals', meta: 'Strength Training · 44:32 · moving 21:12 · 10 sets / 75 reps · HR 100/138 · 297 kcal · G 25338351858',
+        cues: 'Garmin Strength Training G 25338351858, start 7:29:54 PM PT (03:29:54 UTC Dec 9). 44:32 elapsed (2672 s), moving 21:12, 297 kcal, HR avg 100 / max 138 (chest strap, max HR 200). Zones (Z1 100-118, Z2 119-138, Z3 139-158, Z4 159+): Z1 15:30 - Z2 8:41 - Z3 0:07 - Z4 0 - Z5 0. 10 sets, 75 reps; Garmin did not identify exercises or weights (names null; set guesses are low-confidence). No Marchon card for Week 9 Tuesday is logged, so no prescription is invented and nothing is compared to intent. Low HR is normal for strength.',
+        sets: [
+          { id: 's1', label: 'Set 1 · 21 reps · 278 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's2', label: 'Set 2 · 6 reps · 133 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's3', label: 'Set 3 · 3 reps · 89 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's4', label: 'Set 4 · 4 reps · 89 s · Garmin guess: barbell deadlift (84%) · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's5', label: 'Set 5 · 7 reps · 88 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's6', label: 'Set 6 · 5 reps · 69 s · Garmin guess: barbell deadlift (75%) · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's7', label: 'Set 7 · 4 reps · 293 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's8', label: 'Set 8 · 10 reps · 61 s · Garmin guess: push-up/bench dip (70%) · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's9', label: 'Set 9 · 10 reps · 67 s · Garmin guess: push-up/bench dip (60%) · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's10', label: 'Set 10 · 5 reps · 105 s · Garmin guess: push-up/bench dip (80%) · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 'gt', label: 'Totals · 44:32 · 10 sets / 75 reps · HR 100/138 · Z1 15:30 · Z2 8:41 · Z3 0:07 · 297 kcal', fields: ['time', 'avgHr', 'notes'] },
         ],
       },
     ],
