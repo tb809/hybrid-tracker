@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.70 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.71 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.70';
+  const APP_VERSION = '2.1.71';
 
   function start(BOOT) {
 
@@ -103,6 +103,7 @@
     { id: 'w9_mon', date: '2026-12-07', dow: 'Mon', short: '12/07', title: 'Treadmill run', subtitle: 'Garmin 12/07 · start 7:40 PM PT · 3.33 km / 2.07 mi · 30:05 · moving 29:50 · 9:02/km (14:33/mi, 4.12 mph) · HR 128/142 · Z1 1:31 · Z2 27:21 · Z3 0:59 · Z4 0 · Z5 0 · 346 kcal · G 25326877194 · no Marchon card received', type: 'conditioning' },
     { id: 'w9_tue', date: '2026-12-08', dow: 'Tue', short: '12/08', title: 'Strength Training', subtitle: 'Garmin 12/08 · start 7:29 PM PT · Strength Training · 44:32 elapsed (moving 21:12) · 10 sets / 75 reps · HR 100/138 · Z1 15:30 · Z2 8:41 · Z3 0:07 · Z4 0 · Z5 0 · 297 kcal · G 25338351858 · exercises/weights not identified · no Marchon card received', type: 'strength' },
     { id: 'w9_wed', date: '2026-12-09', dow: 'Wed', short: '12/09', title: 'Strength Training', subtitle: 'Garmin 12/09 · start 7:21 PM PT · Strength Training · 42:50 elapsed (moving 20:01) · 8 sets / 133 reps · HR 90/151 · Z1 7:08 · Z2 3:00 · Z3 1:15 · Z4 0 · Z5 0 · 228 kcal · G 25348884831 · exercises/weights not identified · no Marchon card received', type: 'strength' },
+    { id: 'w9_thu', date: '2026-12-10', dow: 'Thu', short: '12/10', title: 'Two runs', subtitle: 'Garmin 12/10 · two runs · A 6:48 PM PT 1.93 km / 1.20 mi · 17:00 · 8:49/km (14:12/mi, 4.23 mph) · HR 124/133 · Z1 1:14 · Z2 15:23 · 191 kcal · G 25358706207 · B 7:08 PM PT 0.92 km / 0.57 mi · 5:19 · 5:48/km (9:19/mi, 6.44 mph) · HR 165/181 · Z4 2:33 · Z5 1:39 · 91 kcal · G 25358735880 · no Marchon card received', type: 'conditioning' },
   ];
   // Phase 6 Week 8 (Mon Nov 30–Sun Dec 6, 2026). Ids prefixed w8_. Mon FB1 partial: warmup done, squat 3 × 2 @ 152 kg (335 lb), all sets at 335 assumed from Terry's reply; B–D skipped (before-work time limit; Terry said B–E, card lists A–D only). Garmin 25247173016 47.7 min HR 92/127 237 kcal. Thu 12/03 Interval Conditioning done (run option, treadmill 0%): WU 18 min (not 20); 5 × 200 m at 7.9 / 8.0 / 8.0 / 8.0 / assumed 8.0 (unconfirmed) mph; LB 7.98 mph (4:40/km, 7:31/mi) over 1,000 m in 4:40; CD 10 min easy; Garmin not synced yet. Tue 12/01 and Wed 12/02: no session logged, no Garmin activity (not inventing, not marked skipped). Fri–Sun not added yet.
   const WEEK8 = [
@@ -2040,6 +2041,30 @@
           { id: 's7', label: 'Set 7 · 23 reps · 80 s · Garmin guess: deadlift (64%) · weight not recorded', fields: ['reps', 'weight', 'notes'] },
           { id: 's8', label: 'Set 8 · 24 reps · 96 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
           { id: 'gt', label: 'Totals · 42:50 · 8 sets / 133 reps · HR 90/151 · Z1 7:08 · Z2 3:00 · Z3 1:15 · 228 kcal', fields: ['time', 'avgHr', 'notes'] },
+        ],
+      },
+    ],
+  };
+
+  // Thu 12/10 · Week 9 · two Garmin runs. No Marchon card received; not inventing a prescription.
+  SESSIONS.w9_thu = {
+    name: 'Two runs',
+    duration: 'Garmin 12/10 · two runs · A 6:48 PM PT 1.93 km / 1.20 mi · 17:00 · 8:49/km (14:12/mi, 4.23 mph) · HR 124/133 · Z1 1:14 · Z2 15:23 · 191 kcal · G 25358706207 · B 7:08 PM PT 0.92 km / 0.57 mi · 5:19 · 5:48/km (9:19/mi, 6.44 mph) · HR 165/181 · Z4 2:33 · Z5 1:39 · 91 kcal · G 25358735880 · no Marchon card received',
+    blocks: [
+      {
+        id: 'a', title: 'Run A · easy', meta: 'Running · 1.93 km / 1.20 mi · 17:00 · 8:49/km · HR 124/133 · 191 kcal · G 25358706207',
+        cues: 'Garmin Running G 25358706207, start 6:48 PM PT. 1.93 km (1.20 mi) in 17:00 (1020 s), 191 kcal, HR avg 124 / max 133 (chest strap, max HR 200). Pace 8:49/km · 14:12/mi · 4.23 mph. Zones: Z1 1:14 · Z2 15:23 · Z3 0 · Z4 0 · Z5 0. Easy, solidly Z2, well within easy RPE 4-5 range. No Marchon card for Week 9 Thursday is logged, so no prescription is invented.',
+        sets: [
+          { id: 'a1', label: 'Lap 1 · 1.00 km · 8:28 · 8:28/km (13:38/mi) · HR 121/129', fields: ['distance', 'time', 'avgHr', 'notes'] },
+          { id: 'a2', label: 'Lap 2 · 0.93 km · 8:32 · 9:10/km (14:46/mi) · HR 127/133', fields: ['distance', 'time', 'avgHr', 'notes'] },
+          { id: 'at', label: 'Totals · 17:00 · 1.93 km / 1.20 mi · 8:49/km (14:12/mi, 4.23 mph) · HR 124/133 · Z1 1:14 · Z2 15:23 · 191 kcal', fields: ['time', 'avgHr', 'notes'] },
+        ],
+      },
+      {
+        id: 'b', title: 'Run B · hard short effort', meta: 'Running · 0.92 km / 0.57 mi · 5:19 · 5:48/km · HR 165/181 · 91 kcal · G 25358735880',
+        cues: 'Garmin Running G 25358735880, start 7:08 PM PT (20 min after Run A ended). 0.92 km (0.57 mi) in 5:19 (319 s), 91 kcal, HR avg 165 / max 181. Pace 5:48/km · 9:19/mi · 6.44 mph. Zones: Z1 0:18 · Z2 0:11 · Z3 0:31 · Z4 2:33 · Z5 1:39. Hard short effort (Z4/Z5), not an easy/tempo session; intent unknown. No Marchon card received.',
+        sets: [
+          { id: 'b1', label: 'Lap 1 · 0.92 km · 5:19 · 5:48/km (9:19/mi, 6.44 mph) · HR 165/181', fields: ['distance', 'time', 'avgHr', 'notes'] },
         ],
       },
     ],
