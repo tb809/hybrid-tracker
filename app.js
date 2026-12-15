@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.71 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.72 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.71';
+  const APP_VERSION = '2.1.72';
 
   function start(BOOT) {
 
@@ -98,6 +98,10 @@
     { id: 'w7_sun', date: '2026-11-29', dow: 'Sun', short: '11/29', title: 'Tempo Conditioning', subtitle: '✓ Done 11/29 · treadmill 0% · LB 8:02/km (12:55/mi, 4.64 mph) over 24 min · Garmin 5.42 km / 3.37 mi · 47:24 · HR 137/156 · Z1 2:25 · Z2 15:43 · Z3 28:46 · 588 kcal · AM weigh-in 243.7 lb · G 25239124498', type: 'conditioning' },
   ];
 
+  // Phase 6 Week 10 (Mon Dec 14-Sun Dec 20, 2026). Ids prefixed w10_. Mon 12/14 Garmin Strength Training G 25398876483 (no Marchon card received).
+  const WEEK10 = [
+    { id: 'w10_mon', date: '2026-12-14', dow: 'Mon', short: '12/14', title: 'Strength Training', subtitle: 'Garmin 12/14 · start 6:37 PM PT · Strength Training · 52:13 elapsed (moving 20:02) · 12 sets / 82 reps · HR 99/138 · Z1 20:03 · Z2 5:29 · Z3 0 · Z4 0 · Z5 0 · 349 kcal · G 25398876483 · exercises/weights not identified · no Marchon card received', type: 'strength' },
+  ];
   // Phase 6 Week 9 (Mon Dec 7-Sun Dec 13, 2026). Ids prefixed w9_. Tue 12/08 Garmin Strength Training G 25338351858 (no Marchon card received). Mon 12/07 Garmin treadmill run G 25326877194, start 7:40 PM PT: 3.33 km / 2.07 mi in 30:05 elapsed (moving 29:50), HR avg 128 / max 142, 346 kcal. Zones Z1 1:31 / Z2 27:21 / Z3 0:59 / Z4 0 / Z5 0. No Marchon card received for Week 9 Monday; not inventing a prescription. By HR this was an easy effort (avg 128 in Z2; easy/base allows low to mid 140s).
   const WEEK9 = [
     { id: 'w9_mon', date: '2026-12-07', dow: 'Mon', short: '12/07', title: 'Treadmill run', subtitle: 'Garmin 12/07 · start 7:40 PM PT · 3.33 km / 2.07 mi · 30:05 · moving 29:50 · 9:02/km (14:33/mi, 4.12 mph) · HR 128/142 · Z1 1:31 · Z2 27:21 · Z3 0:59 · Z4 0 · Z5 0 · 346 kcal · G 25326877194 · no Marchon card received', type: 'conditioning' },
@@ -121,6 +125,7 @@
   WEEK7.forEach(d => { d.week = 7; });
   WEEK8.forEach(d => { d.week = 8; });
   WEEK9.forEach(d => { d.week = 9; });
+  WEEK10.forEach(d => { d.week = 10; });
   const WEEKS = {
     1: { label: 'Week 1', range: 'Oct 11–17, 2026', days: WEEK },
     2: { label: 'Week 2', range: 'Oct 19–25, 2026', days: WEEK2 },
@@ -131,8 +136,9 @@
     7: { label: 'Week 7', range: 'Nov 23–29, 2026', days: WEEK7 },
     8: { label: 'Week 8', range: 'Nov 30–Dec 6, 2026', days: WEEK8 },
     9: { label: 'Week 9', range: 'Dec 7–13, 2026', days: WEEK9 },
+    10: { label: 'Week 10', range: 'Dec 14–20, 2026', days: WEEK10 },
   };
-  const ALL_DAYS = WEEK.concat(WEEK2, WEEK3, WEEK4, WEEK5, WEEK6, WEEK7, WEEK8, WEEK9);
+  const ALL_DAYS = WEEK.concat(WEEK2, WEEK3, WEEK4, WEEK5, WEEK6, WEEK7, WEEK8, WEEK9, WEEK10);
 
   // Terry shifted: Thu Oct 15 → Interval / TT session (not calendar Deadlift day)
   const DEFAULT_SESSION_FOR_TODAY = 'wed';
@@ -2070,6 +2076,33 @@
     ],
   };
 
+  // Mon 12/14 · Week 10 · Garmin Strength Training. No Marchon card received; not inventing a prescription.
+  SESSIONS.w10_mon = {
+    name: 'Strength Training',
+    duration: 'Garmin 12/14 · start 6:37 PM PT · Strength Training · 52:13 elapsed (moving 20:02) · 12 sets / 82 reps · HR 99/138 · Z1 20:03 · Z2 5:29 · Z3 0 · Z4 0 · Z5 0 · 349 kcal · G 25398876483 · exercises/weights not identified · no Marchon card received',
+    blocks: [
+      {
+        id: 'g', title: 'Garmin totals', meta: 'Strength Training · 52:13 · moving 20:02 · 12 sets / 82 reps · HR 99/138 · 349 kcal · G 25398876483',
+        cues: 'Garmin Strength Training G 25398876483, start 6:37:07 PM PT (02:37:07 UTC Dec 15). 52:13 elapsed (3133 s), moving 20:02, 349 kcal, HR avg 99 / max 138 (chest strap, max HR 200). Zones (from HR stream): Z1 20:03 - Z2 5:29 - Z3 0 - Z4 0 - Z5 0 (below Z1 26:41). 12 sets, 82 reps; Garmin did not identify most exercises or weights (set guesses are low-confidence). No Marchon card for Week 10 Monday is logged, so no prescription is invented and nothing is compared to intent. Low HR is normal for strength.',
+        sets: [
+          { id: 's1', label: 'Set 1 · 9 reps · 354 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's2', label: 'Set 2 · 6 reps · 127 s · Garmin guess: squat (60%) · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's3', label: 'Set 3 · 4 reps · 30 s · Garmin guess: squat (75%) · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's4', label: 'Set 4 · 3 reps · 52 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's5', label: 'Set 5 · 4 reps · 59 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's6', label: 'Set 6 · 7 reps · 57 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's7', label: 'Set 7 · 5 reps · 106 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's8', label: 'Set 8 · 16 reps · 63 s · Garmin guess: row (70%) · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's9', label: 'Set 9 · 0 reps · 30 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's10', label: 'Set 10 · 8 reps · 135 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's11', label: 'Set 11 · 11 reps · 80 s · Garmin guess: curl · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's12', label: 'Set 12 · 9 reps · 109 s · Garmin guess: curl · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 'gt', label: 'Totals · 52:13 · 12 sets / 82 reps · HR 99/138 · Z1 20:03 · Z2 5:29 · 349 kcal', fields: ['time', 'avgHr', 'notes'] },
+        ],
+      },
+    ],
+  };
+
   // Week 2 Mon 10/19 actuals (applied after later weeks clone the w2_mon template).
   (function () {
     const s = SESSIONS.w2_mon;
@@ -2118,7 +2151,7 @@
   let selectedSessionId = (TODAY_DAY && state.todayOverrideDate !== REAL_TODAY) ? TODAY_DAY.id : (
     (state.todayOverrideSession && SESSIONS[state.todayOverrideSession]) ? state.todayOverrideSession : (
     REAL_TODAY === '2026-10-15' ? DEFAULT_SESSION_FOR_TODAY :
-    (TODAY_DAY || {}).id || (REAL_TODAY >= WEEK9[0].date ? WEEK9[0].id : REAL_TODAY >= WEEK8[0].date ? WEEK8[0].id : REAL_TODAY >= WEEK7[0].date ? WEEK7[0].id : REAL_TODAY >= WEEK6[0].date ? WEEK6[0].id : REAL_TODAY >= WEEK5[0].date ? WEEK5[0].id : REAL_TODAY >= WEEK4[0].date ? WEEK4[0].id : REAL_TODAY >= WEEK3[0].date ? WEEK3[0].id : REAL_TODAY >= WEEK2[0].date ? WEEK2[0].id : DEFAULT_SESSION_FOR_TODAY)
+    (TODAY_DAY || {}).id || (REAL_TODAY >= WEEK10[0].date ? WEEK10[0].id : REAL_TODAY >= WEEK9[0].date ? WEEK9[0].id : REAL_TODAY >= WEEK8[0].date ? WEEK8[0].id : REAL_TODAY >= WEEK7[0].date ? WEEK7[0].id : REAL_TODAY >= WEEK6[0].date ? WEEK6[0].id : REAL_TODAY >= WEEK5[0].date ? WEEK5[0].id : REAL_TODAY >= WEEK4[0].date ? WEEK4[0].id : REAL_TODAY >= WEEK3[0].date ? WEEK3[0].id : REAL_TODAY >= WEEK2[0].date ? WEEK2[0].id : DEFAULT_SESSION_FOR_TODAY)
   ));
   function dayFor(id) { return ALL_DAYS.find(d => d.id === id); }
   let selectedWeek = (dayFor(selectedSessionId) || {}).week || 8;
