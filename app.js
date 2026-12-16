@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.72 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.73 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.72';
+  const APP_VERSION = '2.1.73';
 
   function start(BOOT) {
 
@@ -101,6 +101,7 @@
   // Phase 6 Week 10 (Mon Dec 14-Sun Dec 20, 2026). Ids prefixed w10_. Mon 12/14 Garmin Strength Training G 25398876483 (no Marchon card received).
   const WEEK10 = [
     { id: 'w10_mon', date: '2026-12-14', dow: 'Mon', short: '12/14', title: 'Strength Training', subtitle: 'Garmin 12/14 · start 6:37 PM PT · Strength Training · 52:13 elapsed (moving 20:02) · 12 sets / 82 reps · HR 99/138 · Z1 20:03 · Z2 5:29 · Z3 0 · Z4 0 · Z5 0 · 349 kcal · G 25398876483 · exercises/weights not identified · no Marchon card received', type: 'strength' },
+    { id: 'w10_tue', date: '2026-12-15', dow: 'Tue', short: '12/15', title: 'Easy Conditioning Day (run)', subtitle: 'Garmin 12/15 · start 7:48 AM PT · outdoor Alameda · 5.37 km / 3.34 mi · 41:50 elapsed (moving 41:39) · 7:47/km (12:32/mi, 7.70 km/h, 4.79 mph) · HR 136/159 · Z1 0:47 · Z2 21:15 · Z3 19:17 · Z4 0:03 · Z5 0 · 512 kcal · G 25404816379 · Easy Conditioning Day (Garmin name) · no Marchon card received', type: 'conditioning' },
   ];
   // Phase 6 Week 9 (Mon Dec 7-Sun Dec 13, 2026). Ids prefixed w9_. Tue 12/08 Garmin Strength Training G 25338351858 (no Marchon card received). Mon 12/07 Garmin treadmill run G 25326877194, start 7:40 PM PT: 3.33 km / 2.07 mi in 30:05 elapsed (moving 29:50), HR avg 128 / max 142, 346 kcal. Zones Z1 1:31 / Z2 27:21 / Z3 0:59 / Z4 0 / Z5 0. No Marchon card received for Week 9 Monday; not inventing a prescription. By HR this was an easy effort (avg 128 in Z2; easy/base allows low to mid 140s).
   const WEEK9 = [
@@ -2112,6 +2113,34 @@
     bs.cues = 'Done 10/19: 4 × 6 @ 100 kg (220 lb), confirmed by Marchon history 11/23. Barefoot, hotel. That history also showed another 4 × 6 @ 100 kg whose date was unclear (possibly Oct 26 or Nov 2); only this dated Oct 19 session was used as a new confirmation. Oct 26 already has 4 × 6 @ 100 kg logged on the Freedom Rack, and Nov 2 was left unchanged (4 × 5 at 102.1 / 111.1 / 120.2 / 120.2 kg). Hotel swap (not used): goblet / DB front squat 4x8–10.';
     bs.sets.forEach((x, i) => { x.label = 'Set ' + (i + 1) + ' · done 6 @ 100 kg (220 lb)'; });
   })();
+
+
+  // Tue 12/15 · Week 10 · Garmin outdoor run, Easy Conditioning Day (Garmin name). No Marchon card received; not inventing a prescription.
+  SESSIONS.w10_tue = {
+    name: 'Easy Conditioning Day (run)',
+    duration: 'Garmin 12/15 · start 7:48 AM PT · outdoor Alameda · 5.37 km / 3.34 mi · 41:50 elapsed (moving 41:39) · 7:47/km (12:32/mi, 7.70 km/h, 4.79 mph) · HR 136/159 · Z1 0:47 · Z2 21:15 · Z3 19:17 · Z4 0:03 · Z5 0 · 512 kcal · G 25404816379 · Easy Conditioning Day (Garmin name) · no Marchon card received',
+    blocks: [
+      {
+        id: 'g', title: 'Garmin totals', meta: 'Running · 5.37 km / 3.34 mi · 41:50 · HR 136/159 · 512 kcal · G 25404816379',
+        cues: 'Garmin Running G 25404816379 \"Alameda - Hybrid: Easy Conditioning Day -\", start 7:48:40 AM PT (15:48:40 UTC). 5.37 km (3.34 mi) in 41:50 elapsed (moving 41:39), 512 kcal. Elapsed pace 7:47/km (12:32/mi, 7.70 km/h, 4.79 mph); moving 7:46/km (12:29/mi, 7.73 km/h, 4.80 mph). HR avg 136 / max 159 (chest strap, max HR 200). Zones: Z1 0:47 - Z2 21:15 - Z3 19:17 - Z4 0:03 - Z5 0. Structure: opening 10:00 HR 129; 8:00 HR 137; 2:00 slower HR 133; 8:00 HR 139; 2:00 slower HR 135; 8:00 HR 140; 2:00 slower HR 131; final 1:50 HR 138. No Marchon card for Week 10 Tuesday is logged, so no prescription is invented. By HR this was easy: avg 136 is Z2, and the 8:00 efforts averaged 137 / 139 / 140, within the low to mid 140s that easy/base allows (RPE 4-5). Max 159 touched Z4 for 3 s in the opening km.',
+        sets: [
+          { id: 'gt', label: 'Total · 5.37 km / 3.34 mi · 41:50 · moving 41:39 · 7:47/km · 12:32/mi · 7.70 km/h · 4.79 mph · HR 136/159 · Z1 0:47 · Z2 21:15 · Z3 19:17 · Z4 0:03 · 512 kcal', fields: ['time', 'distance', 'avgHr', 'notes'] },
+          { id: 'l1', label: 'Lap 1 · 1.00 km · 8:07 · 8:07/km · 13:03/mi · 7.40 km/h · 4.60 mph · HR 130/159', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l2', label: 'Lap 2 · 0.25 km · 1:53 · 7:28/km · 12:01/mi · 8.03 km/h · 4.99 mph · HR 123/126', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l3', label: 'Lap 3 · 1.00 km · 7:05 · 7:05/km · 11:23/mi · 8.48 km/h · 5.27 mph · HR 137/143', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l4', label: 'Lap 4 · 0.13 km · 0:55 · 6:58/km · 11:13/mi · 8.61 km/h · 5.35 mph · HR 139/145', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l5', label: 'Lap 5 · 0.22 km · 2:00 · 9:00/km · 14:30/mi · 6.66 km/h · 4.14 mph · HR 133/143', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l6', label: 'Lap 6 · 1.00 km · 7:35 · 7:35/km · 12:12/mi · 7.92 km/h · 4.92 mph · HR 139/147', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l7', label: 'Lap 7 · 0.06 km · 0:25 · 7:36/km · 12:14/mi · 7.90 km/h · 4.91 mph · HR 142/144', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l8', label: 'Lap 8 · 0.22 km · 2:00 · 9:15/km · 14:53/mi · 6.49 km/h · 4.03 mph · HR 135/143', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l9', label: 'Lap 9 · 1.00 km · 7:48 · 7:48/km · 12:33/mi · 7.69 km/h · 4.78 mph · HR 140/147', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l10', label: 'Lap 10 · 0.03 km · 0:12 · 7:49/km · 12:34/mi · 7.68 km/h · 4.77 mph · HR 141/142', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l11', label: 'Lap 11 · 0.21 km · 2:00 · 9:33/km · 15:23/mi · 6.28 km/h · 3.90 mph · HR 131/141', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l12', label: 'Lap 12 · 0.25 km · 1:50 · 7:10/km · 11:33/mi · 8.36 km/h · 5.20 mph · HR 138/143', fields: ['time', 'avgHr', 'notes'] },
+        ],
+      },
+    ],
+  };
 
   // —— v2: normalize set fields ——
   // RIR blocks log RIR (not RPE); every run/row segment gets a time field; fixed-distance
