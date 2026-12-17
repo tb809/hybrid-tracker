@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.73 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.74 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.73';
+  const APP_VERSION = '2.1.74';
 
   function start(BOOT) {
 
@@ -102,6 +102,7 @@
   const WEEK10 = [
     { id: 'w10_mon', date: '2026-12-14', dow: 'Mon', short: '12/14', title: 'Strength Training', subtitle: 'Garmin 12/14 · start 6:37 PM PT · Strength Training · 52:13 elapsed (moving 20:02) · 12 sets / 82 reps · HR 99/138 · Z1 20:03 · Z2 5:29 · Z3 0 · Z4 0 · Z5 0 · 349 kcal · G 25398876483 · exercises/weights not identified · no Marchon card received', type: 'strength' },
     { id: 'w10_tue', date: '2026-12-15', dow: 'Tue', short: '12/15', title: 'Easy Conditioning Day (run)', subtitle: 'Garmin 12/15 · start 7:48 AM PT · outdoor Alameda · 5.37 km / 3.34 mi · 41:50 elapsed (moving 41:39) · 7:47/km (12:32/mi, 7.70 km/h, 4.79 mph) · HR 136/159 · Z1 0:47 · Z2 21:15 · Z3 19:17 · Z4 0:03 · Z5 0 · 512 kcal · G 25404816379 · Easy Conditioning Day (Garmin name) · no Marchon card received', type: 'conditioning' },
+    { id: 'w10_wed', date: '2026-12-16', dow: 'Wed', short: '12/16', title: 'Strength Training', subtitle: 'Garmin 12/16 · start 6:49 PM PT · Strength Training · 1:11:15 elapsed (moving 33:25) · 16 sets / 132 reps · HR 97/142 · Z1 26:26 · Z2 5:52 · Z3 0:17 · Z4 0 · Z5 0 · 419 kcal · G 25420453217 · exercises/weights not identified · no Marchon card received', type: 'strength' },
   ];
   // Phase 6 Week 9 (Mon Dec 7-Sun Dec 13, 2026). Ids prefixed w9_. Tue 12/08 Garmin Strength Training G 25338351858 (no Marchon card received). Mon 12/07 Garmin treadmill run G 25326877194, start 7:40 PM PT: 3.33 km / 2.07 mi in 30:05 elapsed (moving 29:50), HR avg 128 / max 142, 346 kcal. Zones Z1 1:31 / Z2 27:21 / Z3 0:59 / Z4 0 / Z5 0. No Marchon card received for Week 9 Monday; not inventing a prescription. By HR this was an easy effort (avg 128 in Z2; easy/base allows low to mid 140s).
   const WEEK9 = [
@@ -2114,6 +2115,37 @@
     bs.sets.forEach((x, i) => { x.label = 'Set ' + (i + 1) + ' · done 6 @ 100 kg (220 lb)'; });
   })();
 
+
+  // Wed 12/16 · Week 10 · Garmin Strength Training G 25420453217. No Marchon card received; not inventing a prescription.
+  SESSIONS.w10_wed = {
+    name: 'Strength Training',
+    duration: 'Garmin 12/16 · start 6:49 PM PT · Strength Training · 1:11:15 elapsed (moving 33:25) · 16 sets / 132 reps · HR 97/142 · Z1 26:26 · Z2 5:52 · Z3 0:17 · Z4 0 · Z5 0 · 419 kcal · G 25420453217 · exercises/weights not identified · no Marchon card received',
+    blocks: [
+      {
+        id: 'g', title: 'Garmin totals', meta: 'Strength Training · 1:11:15 · moving 33:25 · 16 sets / 132 reps · HR 97/142 · 419 kcal · G 25420453217',
+        cues: 'Garmin Strength Training G 25420453217, start 6:49:22 PM PT (02:49:22 UTC Dec 17). 1:11:15 elapsed (4275 s), moving 33:25, 419 kcal, HR avg 97 / max 142 / min 65 (chest strap, max HR 200). Zones (from HR stream): Z1 26:26 - Z2 5:52 - Z3 0:17 - Z4 0 - Z5 0 (below Z1 38:40). 16 sets, 132 reps; Garmin did not identify most exercises or weights (set guesses are low-confidence). No Marchon card for Week 10 Wednesday is logged, so no prescription is invented and nothing is compared to intent. Low HR is normal for strength.',
+        sets: [
+          { id: 's1', label: 'Set 1 · 34 reps · 375 s · Garmin guess: barbell deadlift (60%) · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's2', label: 'Set 2 · 7 reps · 31 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's3', label: 'Set 3 · 7 reps · 30 s · Garmin guess: push-up (55%) · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's4', label: 'Set 4 · 7 reps · 117 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's5', label: 'Set 5 · 8 reps · 80 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's6', label: 'Set 6 · 11 reps · 277 s · Garmin guess: push-up · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's7', label: 'Set 7 · 14 reps · 255 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's8', label: 'Set 8 · 4 reps · 165 s · Garmin guess: bench press (84%) · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's9', label: 'Set 9 · 5 reps · 147 s · Garmin guess: bench press (64%) · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's10', label: 'Set 10 · 4 reps · 59 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's11', label: 'Set 11 · 3 reps · 131 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's12', label: 'Set 12 · 0 reps · 46 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's13', label: 'Set 13 · 10 reps · 120 s · Garmin guess: lateral raise (64%) · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's14', label: 'Set 14 · 0 reps · 1 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's15', label: 'Set 15 · 6 reps · 74 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 's16', label: 'Set 16 · 12 reps · 99 s · unidentified · weight not recorded', fields: ['reps', 'weight', 'notes'] },
+          { id: 'gt', label: 'Totals · 1:11:15 · 16 sets / 132 reps · HR 97/142 · Z1 26:26 · Z2 5:52 · Z3 0:17 · 419 kcal', fields: ['time', 'avgHr', 'notes'] },
+        ],
+      },
+    ],
+  };
 
   // Tue 12/15 · Week 10 · Garmin outdoor run, Easy Conditioning Day (Garmin name). No Marchon card received; not inventing a prescription.
   SESSIONS.w10_tue = {
