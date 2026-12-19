@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.75 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.76 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.75';
+  const APP_VERSION = '2.1.76';
 
   function start(BOOT) {
 
@@ -104,6 +104,7 @@
     { id: 'w10_tue', date: '2026-12-15', dow: 'Tue', short: '12/15', title: 'Easy Conditioning Day (run)', subtitle: 'Garmin 12/15 · start 7:48 AM PT · outdoor Alameda · 5.37 km / 3.34 mi · 41:50 elapsed (moving 41:39) · 7:47/km (12:32/mi, 7.70 km/h, 4.79 mph) · HR 136/159 · Z1 0:47 · Z2 21:15 · Z3 19:17 · Z4 0:03 · Z5 0 · 512 kcal · G 25404816379 · Easy Conditioning Day (Garmin name) · no Marchon card received', type: 'conditioning' },
     { id: 'w10_wed', date: '2026-12-16', dow: 'Wed', short: '12/16', title: 'Strength Training', subtitle: 'Garmin 12/16 · start 6:49 PM PT · Strength Training · 1:11:15 elapsed (moving 33:25) · 16 sets / 132 reps · HR 97/142 · Z1 26:26 · Z2 5:52 · Z3 0:17 · Z4 0 · Z5 0 · 419 kcal · G 25420453217 · exercises/weights not identified · no Marchon card received', type: 'strength' },
     { id: 'w10_thu', date: '2026-12-17', dow: 'Thu', short: '12/17', title: 'Treadmill run', subtitle: 'Garmin 12/17 · start 6:56 PM PT · treadmill · 4.61 km / 2.87 mi · 41:02 (moving 37:05) · 8:54/km (14:19/mi, 6.74 km/h, 4.19 mph) · HR 137/179 · Z1 2:40 · Z2 19:25 · Z3 14:22 · Z4 3:48 · Z5 0:08 · 511 kcal · G 25430234676 · easy opener then 4 harder ~1 min efforts · no Marchon card received', type: 'conditioning' },
+    { id: 'w10_fri', date: '2026-12-18', dow: 'Fri', short: '12/18', title: 'Indoor Cycling', subtitle: 'Garmin 12/18 · start 6:23 AM PT · indoor cycling · 30:06 · no distance recorded · HR 118/133 · below Z1 1:02 · Z1 14:50 · Z2 14:13 · Z3–Z5 0 · 316 kcal · G 25434644260 · easy, all Z1–Z2 · typical Friday rest day · no Marchon card received', type: 'conditioning' },
   ];
   // Phase 6 Week 9 (Mon Dec 7-Sun Dec 13, 2026). Ids prefixed w9_. Tue 12/08 Garmin Strength Training G 25338351858 (no Marchon card received). Mon 12/07 Garmin treadmill run G 25326877194, start 7:40 PM PT: 3.33 km / 2.07 mi in 30:05 elapsed (moving 29:50), HR avg 128 / max 142, 346 kcal. Zones Z1 1:31 / Z2 27:21 / Z3 0:59 / Z4 0 / Z5 0. No Marchon card received for Week 9 Monday; not inventing a prescription. By HR this was an easy effort (avg 128 in Z2; easy/base allows low to mid 140s).
   const WEEK9 = [
@@ -2117,6 +2118,28 @@
   })();
 
 
+
+  // Fri 12/18 · Week 10 · Garmin Indoor Cycling G 25434644260. Typical Friday rest day; no Marchon card received; not inventing a prescription.
+  SESSIONS.w10_fri = {
+    name: 'Indoor Cycling',
+    duration: 'Garmin 12/18 · start 6:23 AM PT · indoor cycling · 30:06 · no distance recorded · HR 118/133 · below Z1 1:02 · Z1 14:50 · Z2 14:13 · Z3–Z5 0 · 316 kcal · G 25434644260 · typical Friday rest day · no Marchon card received',
+    blocks: [
+      {
+        id: 'g', title: 'Garmin totals', meta: 'Indoor cycling · 30:06 · HR 118/133 · 316 kcal · G 25434644260',
+        cues: 'Garmin Indoor Cycling G 25434644260, start 6:23:16 AM PT (14:23:16 UTC). 30:06 (1806 s), 316 kcal (BMR 53). No distance recorded, so no pace or speed. HR avg 118 / max 133 / min 93 (chest strap, max HR 200). Zones from the HR stream on the chest-strap ranges (Z1 100-118, Z2 119-138, Z3 139-158, Z4 159-178, Z5 179+): below 100 1:02 - Z1 14:50 - Z2 14:13 - Z3 0 - Z4 0 - Z5 0. Garmin recorded one lap for the whole session. HR by 5-minute block (avg/max): 0-5 107/118; 5-10 116/121; 10-15 117/122; 15-20 119/127; 20-25 124/133; 25-30 125/131; last seconds 118/120. No Marchon card for Week 10 Friday is logged, and Friday is his usual rest day, so no prescription is invented. This was easy: avg HR 118 at the top of Z1, max 133 in Z2, nothing in Z3 or above, lighter than an easy-day target (RPE 4-5, low to mid 140s fine).',
+        sets: [
+          { id: 'l1', label: 'Lap 1 · whole session · 30:06 · no distance · HR 118/133', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b1', label: '0-5 min · HR avg 107 / max 118', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b2', label: '5-10 min · HR avg 116 / max 121', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b3', label: '10-15 min · HR avg 117 / max 122', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b4', label: '15-20 min · HR avg 119 / max 127', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b5', label: '20-25 min · HR avg 124 / max 133', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b6', label: '25-30 min · HR avg 125 / max 131', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'gt', label: 'Totals · 30:06 · no distance · HR 118/133 · below Z1 1:02 · Z1 14:50 · Z2 14:13 · Z3–Z5 0 · 316 kcal', fields: ['time', 'avgHr', 'notes'] },
+        ],
+      },
+    ],
+  };
 
   // Thu 12/17 · Week 10 · Garmin treadmill run G 25430234676. No Marchon card received; not inventing a prescription.
   SESSIONS.w10_thu = {
