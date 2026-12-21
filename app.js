@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.77 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.78 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.77';
+  const APP_VERSION = '2.1.78';
 
   function start(BOOT) {
 
@@ -106,6 +106,7 @@
     { id: 'w10_thu', date: '2026-12-17', dow: 'Thu', short: '12/17', title: 'Treadmill run', subtitle: 'Garmin 12/17 · start 6:56 PM PT · treadmill · 4.61 km / 2.87 mi · 41:02 (moving 37:05) · 8:54/km (14:19/mi, 6.74 km/h, 4.19 mph) · HR 137/179 · Z1 2:40 · Z2 19:25 · Z3 14:22 · Z4 3:48 · Z5 0:08 · 511 kcal · G 25430234676 · easy opener then 4 harder ~1 min efforts · no Marchon card received', type: 'conditioning' },
     { id: 'w10_fri', date: '2026-12-18', dow: 'Fri', short: '12/18', title: 'Indoor Cycling', subtitle: 'Garmin 12/18 · start 6:23 AM PT · indoor cycling · 30:06 · no distance recorded · HR 118/133 · below Z1 1:02 · Z1 14:50 · Z2 14:13 · Z3–Z5 0 · 316 kcal · G 25434644260 · easy, all Z1–Z2 · typical Friday rest day · no Marchon card received', type: 'conditioning' },
     { id: 'w10_sat', date: '2026-12-19', dow: 'Sat', short: '12/19', title: 'Indoor Cycling', subtitle: 'Garmin 12/19 · start 9:20 AM PT · indoor cycling · 30:16 · no distance recorded · HR 122/135 · below Z1 0:53 · Z1 7:13 · Z2 22:10 · Z3–Z5 0 · 344 kcal · G 25446250911 · easy, all Z1–Z2 · no Marchon card received', type: 'conditioning' },
+    { id: 'w10_sun', date: '2026-12-20', dow: 'Sun', short: '12/20', title: 'Treadmill run', subtitle: 'Garmin 12/20 · start 3:47 PM PT · treadmill · 3.59 km / 2.23 mi · 30:12 elapsed (moving 29:54) · 8:25/km (13:33/mi, 7.12 km/h, 4.43 mph) · HR 128/140 · below Z1 0:08 · Z1 1:37 · Z2 28:14 · Z3 0:13 · Z4 0 · Z5 0 · 344 kcal · G 25458342444 · easy, mostly Z2 · no Marchon card received', type: 'conditioning' },
   ];
   // Phase 6 Week 9 (Mon Dec 7-Sun Dec 13, 2026). Ids prefixed w9_. Tue 12/08 Garmin Strength Training G 25338351858 (no Marchon card received). Mon 12/07 Garmin treadmill run G 25326877194, start 7:40 PM PT: 3.33 km / 2.07 mi in 30:05 elapsed (moving 29:50), HR avg 128 / max 142, 346 kcal. Zones Z1 1:31 / Z2 27:21 / Z3 0:59 / Z4 0 / Z5 0. No Marchon card received for Week 9 Monday; not inventing a prescription. By HR this was an easy effort (avg 128 in Z2; easy/base allows low to mid 140s).
   const WEEK9 = [
@@ -2119,6 +2120,31 @@
   })();
 
 
+
+  // Sun 12/20 · Week 10 · Garmin treadmill run G 25458342444. No Marchon card received; not inventing a prescription.
+  SESSIONS.w10_sun = {
+    name: 'Treadmill run',
+    duration: 'Garmin 12/20 · start 3:47 PM PT · treadmill · 3.59 km / 2.23 mi · 30:12 elapsed (moving 29:54) · 8:25/km (13:33/mi, 7.12 km/h, 4.43 mph) · HR 128/140 · below Z1 0:08 · Z1 1:37 · Z2 28:14 · Z3 0:13 · Z4 0 · Z5 0 · 344 kcal · G 25458342444 · no Marchon card received',
+    blocks: [
+      {
+        id: 'g', title: 'Garmin totals', meta: 'Treadmill · 3.59 km / 2.23 mi · 30:12 · HR 128/140 · 344 kcal · G 25458342444',
+        cues: 'Garmin Treadmill Running G 25458342444, start 3:47:03 PM PT (23:47:03 UTC). 3.59 km (2.23 mi) in 30:12 elapsed (1812 s; moving 29:54), 344 kcal (BMR 51). Elapsed pace 8:25/km (13:33/mi, 7.12 km/h, 4.43 mph); moving pace 8:20/km (13:25/mi, 7.20 km/h, 4.47 mph). HR avg 128 / max 140 / min 94 (chest strap, max HR 200). Zones (Garmin; Z1 100-118, Z2 119-138, Z3 139-158, Z4 159-178, Z5 179+): below 100 0:08 - Z1 1:37 - Z2 28:14 - Z3 0:13 - Z4 0 - Z5 0. Laps: 1.00 km 8:39 (8:39/km, 13:55/mi, 6.94 km/h, 4.31 mph) HR 121/129; 1.00 km 8:18 (8:18/km, 13:22/mi, 7.23 km/h, 4.49 mph) HR 127/132; 1.00 km 8:19 (8:19/km, 13:23/mi, 7.22 km/h, 4.48 mph) HR 131/136; 0.59 km 4:56 (8:26/km, 13:34/mi, 7.12 km/h, 4.42 mph) HR 135/140. HR by 5-minute block (avg/max): 0-5 118/126; 5-10 125/130; 10-15 127/132; 15-20 130/136; 20-25 132/136; 25-30 135/140; last seconds 133/135. No Marchon card for Week 10 Sunday is logged, so no prescription is invented. This was easy: avg HR 128 in Z2, max 140 just into Z3 for 0:13, nothing in Z4 or above, within an easy-day range (RPE 4-5, low to mid 140s fine).',
+        sets: [
+          { id: 'l1', label: 'Lap 1 · 1.00 km · 8:39 · 8:39/km (13:55/mi, 6.94 km/h, 4.31 mph) · HR 121/129', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l2', label: 'Lap 2 · 1.00 km · 8:18 · 8:18/km (13:22/mi, 7.23 km/h, 4.49 mph) · HR 127/132', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l3', label: 'Lap 3 · 1.00 km · 8:19 · 8:19/km (13:23/mi, 7.22 km/h, 4.48 mph) · HR 131/136', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l4', label: 'Lap 4 · 0.59 km · 4:56 · 8:26/km (13:34/mi, 7.12 km/h, 4.42 mph) · HR 135/140', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b1', label: '0-5 min · HR avg 118 / max 126', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b2', label: '5-10 min · HR avg 125 / max 130', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b3', label: '10-15 min · HR avg 127 / max 132', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b4', label: '15-20 min · HR avg 130 / max 136', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b5', label: '20-25 min · HR avg 132 / max 136', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b6', label: '25-30 min · HR avg 135 / max 140', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'gt', label: 'Totals · 3.59 km / 2.23 mi · 30:12 · 8:25/km (13:33/mi, 4.43 mph) · HR 128/140 · below Z1 0:08 · Z1 1:37 · Z2 28:14 · Z3 0:13 · Z4–Z5 0 · 344 kcal', fields: ['time', 'avgHr', 'notes'] },
+        ],
+      },
+    ],
+  };
 
   // Sat 12/19 · Week 10 · Garmin Indoor Cycling G 25446250911. No Marchon card received; not inventing a prescription.
   SESSIONS.w10_sat = {
