@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.78 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.79 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.78';
+  const APP_VERSION = '2.1.79';
 
   function start(BOOT) {
 
@@ -98,6 +98,14 @@
     { id: 'w7_sun', date: '2026-11-29', dow: 'Sun', short: '11/29', title: 'Tempo Conditioning', subtitle: '✓ Done 11/29 · treadmill 0% · LB 8:02/km (12:55/mi, 4.64 mph) over 24 min · Garmin 5.42 km / 3.37 mi · 47:24 · HR 137/156 · Z1 2:25 · Z2 15:43 · Z3 28:46 · 588 kcal · AM weigh-in 243.7 lb · G 25239124498', type: 'conditioning' },
   ];
 
+
+  // Phase 6 Week 11 (Mon Dec 21-Sun Dec 27, 2026). Ids prefixed w11_. Mon 12/21 Garmin Strength G 25468983902. Tue 12/22 Garmin Indoor Cycling G 25479266226. Wed 12/23 Garmin Interval Conditioning G 25488757459.
+  const WEEK11 = [
+    { id: 'w11_mon', date: '2026-12-21', dow: 'Mon', short: '12/21', title: 'Strength Training', subtitle: 'Garmin 12/21 · start 6:46 PM PT · Strength Training · 1:19:08 elapsed (moving 35:56) · 19 sets / 206 reps · HR 102/139 · below Z1 34:41 · Z1 33:00 · Z2 11:22 · Z3 0:06 · Z4 0 · Z5 0 · 494 kcal · G 25468983902 · exercises/weights not identified · no Marchon card received', type: 'strength' },
+    { id: 'w11_tue', date: '2026-12-22', dow: 'Tue', short: '12/22', title: 'Indoor Cycling', subtitle: 'Garmin 12/22 · start 5:50 PM PT · indoor cycling · 24:05 · no distance recorded · HR 106/118 · below Z1 6:58 · Z1 17:10 · Z2–Z5 0 · 204 kcal · G 25479266226 · easy, all below Z2 · no Marchon card received', type: 'conditioning' },
+    { id: 'w11_wed', date: '2026-12-23', dow: 'Wed', short: '12/23', title: 'Interval Conditioning', subtitle: '✓ Done 12/23 · outdoor San Francisco · 7.60 km / 4.72 mi · 54:50 timer · 7:13/km (11:36/mi, 8.32 km/h, 5.17 mph) · HR 156/191 · Z1 1:03 · Z2 11:52 · Z3 16:06 · Z4 14:32 · Z5 11:05 · 773 kcal · G 25488757459 · 3 rounds of 3/2/1 min descending intervals', type: 'conditioning' },
+  ];
+
   // Phase 6 Week 10 (Mon Dec 14-Sun Dec 20, 2026). Ids prefixed w10_. Mon 12/14 Garmin Strength Training G 25398876483 (no Marchon card received).
   const WEEK10 = [
     { id: 'w10_mon', date: '2026-12-14', dow: 'Mon', short: '12/14', title: 'Strength Training', subtitle: 'Garmin 12/14 · start 6:37 PM PT · Strength Training · 52:13 elapsed (moving 20:02) · 12 sets / 82 reps · HR 99/138 · Z1 20:03 · Z2 5:29 · Z3 0 · Z4 0 · Z5 0 · 349 kcal · G 25398876483 · exercises/weights not identified · no Marchon card received', type: 'strength' },
@@ -132,6 +140,7 @@
   WEEK8.forEach(d => { d.week = 8; });
   WEEK9.forEach(d => { d.week = 9; });
   WEEK10.forEach(d => { d.week = 10; });
+  WEEK11.forEach(d => { d.week = 11; });
   const WEEKS = {
     1: { label: 'Week 1', range: 'Oct 11–17, 2026', days: WEEK },
     2: { label: 'Week 2', range: 'Oct 19–25, 2026', days: WEEK2 },
@@ -143,8 +152,9 @@
     8: { label: 'Week 8', range: 'Nov 30–Dec 6, 2026', days: WEEK8 },
     9: { label: 'Week 9', range: 'Dec 7–13, 2026', days: WEEK9 },
     10: { label: 'Week 10', range: 'Dec 14–20, 2026', days: WEEK10 },
+    11: { label: 'Week 11', range: 'Dec 21–27, 2026', days: WEEK11 },
   };
-  const ALL_DAYS = WEEK.concat(WEEK2, WEEK3, WEEK4, WEEK5, WEEK6, WEEK7, WEEK8, WEEK9, WEEK10);
+  const ALL_DAYS = WEEK.concat(WEEK2, WEEK3, WEEK4, WEEK5, WEEK6, WEEK7, WEEK8, WEEK9, WEEK10, WEEK11);
 
   // Terry shifted: Thu Oct 15 → Interval / TT session (not calendar Deadlift day)
   const DEFAULT_SESSION_FOR_TODAY = 'wed';
@@ -2121,6 +2131,110 @@
 
 
 
+
+  // Wed 12/23 · Week 11 · Garmin Interval Conditioning G 25488757459. Watch workout is Hybrid Interval Conditioning.
+  SESSIONS.w11_wed = {
+    name: 'Interval Conditioning',
+    duration: 'Garmin 12/23 · start 3:24 PM PT · outdoor San Francisco · 7.60 km / 4.72 mi · 54:50 timer (elapsed 55:36, moving 54:29) · 7:13/km (11:36/mi, 8.32 km/h, 5.17 mph) · HR 156/191 · below Z1 0:10 · Z1 1:03 · Z2 11:52 · Z3 16:06 · Z4 14:32 · Z5 11:05 · 773 kcal · G 25488757459 · 3 rounds of 3/2/1 min descending intervals',
+    blocks: [
+      {
+        id: 'plan', title: 'Watch workout · Hybrid Interval Conditioning', meta: 'Pogo 1-2 reps · 10 min easy warm-up · 3x descending 3/2/1 min · 9 min easy cool-down',
+        cues: 'From the Garmin workout attached to this activity (Hybrid: Interval Conditioning). Running option: Pogo Jump Series 1-2 reps. Warm up 10 min easy. Descending intervals repeat 3x: 3 min threshold, 2 min easy, 2 min VO2 max, 2 min easy, 1 min VO2 max, 2 min easy. Cool down 9 min easy. Bike option was not used.',
+        sets: [
+          { id: 'p1', label: 'Prescription · Pogo Jump Series 1-2 reps, then 10 min easy warm-up', fields: ['notes'] },
+          { id: 'p2', label: 'Prescription · 3 rounds: 3 min threshold / 2 min easy / 2 min VO2 max / 2 min easy / 1 min VO2 max / 2 min easy', fields: ['notes'] },
+          { id: 'p3', label: 'Prescription · 9 min easy cool-down', fields: ['notes'] },
+        ],
+      },
+      {
+        id: 'g', title: 'Garmin totals', meta: 'Outdoor run · 7.60 km / 4.72 mi · 54:50 · HR 156/191 · 773 kcal · G 25488757459',
+        cues: 'Garmin running G 25488757459, "San Francisco - Hybrid: Interval Conditioning -", start 3:24:07 PM PT (23:24:07 UTC). 7.60 km (4.72 mi) in 54:50 timer (3290 s; elapsed 55:36; moving 54:29), 773 kcal (BMR 85). Timer pace 7:13/km (11:36/mi, 8.32 km/h, 5.17 mph); moving pace 7:10/km (11:32/mi, 8.37 km/h, 5.20 mph). HR avg 156 / max 191 / min 93 (chest strap, max HR 200). Zones (Garmin; Z1 100-118, Z2 119-138, Z3 139-158, Z4 159-178, Z5 179+): below 100 0:10 - Z1 1:03 - Z2 11:52 - Z3 16:06 - Z4 14:32 - Z5 11:05. All 3 rounds completed. Work reps together 3.84 km in 18:00, 4:42/km (7:33/mi, 12.79 km/h, 7.95 mph). Intervals are the hard day: work reps were in Z4-Z5. The 3 min threshold reps climbed from avg HR 161 to 174 to 180. Cool-down was 8:17 vs 9 min prescribed, HR around 157 (Z3).',
+        sets: [
+          { id: 'l1', label: 'Pogo · 0:31 · 62 m · HR 106/118', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l2', label: 'Pogo · 0:01 · HR 116/116', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l3', label: 'Warm-up · 1.00 km · 7:35 · 7:35/km (12:13/mi, 7.91 km/h, 4.91 mph) · HR 130/154', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l4', label: 'Warm-up · 0.28 km · 2:25 timer (elapsed 3:11, about 46 s paused) · 8:39/km (13:56/mi, 6.93 km/h, 4.31 mph) · HR 130/147', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l5', label: 'R1 · 3 min threshold · 0.64 km · 4:39/km (7:29/mi, 12.89 km/h, 8.01 mph) · HR 161/173', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l6', label: 'Recovery · 2 min · 0.19 km · 10:19/km (16:36/mi, 5.82 km/h, 3.61 mph) · HR 144/174', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l7', label: 'R1 · 2 min VO2 · 0.45 km · 4:29/km (7:12/mi, 13.40 km/h, 8.33 mph) · HR 170/184', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l8', label: 'Recovery · 2 min · 0.15 km · 13:09/km (21:10/mi, 4.56 km/h, 2.83 mph) · HR 154/184', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l9', label: 'R1 · 1 min VO2 · 0.23 km · 4:17/km (6:53/mi, 14.03 km/h, 8.72 mph) · HR 162/180', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l10', label: 'Recovery · 2 min · 0.15 km · 13:21/km (21:29/mi, 4.49 km/h, 2.79 mph) · HR 151/182', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l11', label: 'R2 · 3 min threshold · 0.59 km · 5:03/km (8:08/mi, 11.88 km/h, 7.38 mph) · HR 174/187', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l12', label: 'Recovery · 2 min · 0.14 km · 14:30/km (23:21/mi, 4.14 km/h, 2.57 mph) · HR 158/187', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l13', label: 'R2 · 2 min VO2 · 0.43 km · 4:38/km (7:27/mi, 12.95 km/h, 8.05 mph) · HR 176/187', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l14', label: 'Recovery · 2 min · 0.12 km · 16:57/km (27:16/mi, 3.54 km/h, 2.20 mph) · HR 157/187', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l15', label: 'R2 · 1 min VO2 · 0.23 km · 4:18/km (6:56/mi, 13.93 km/h, 8.66 mph) · HR 170/184', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l16', label: 'Recovery · 2 min · 0.15 km · 13:37/km (21:55/mi, 4.41 km/h, 2.74 mph) · HR 158/183', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l17', label: 'R3 · 3 min threshold · 0.62 km · 4:52/km (7:50/mi, 12.34 km/h, 7.67 mph) · HR 180/190', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l18', label: 'Recovery · 2 min · 0.17 km · 11:55/km (19:10/mi, 5.04 km/h, 3.13 mph) · HR 160/191', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l19', label: 'R3 · 2 min VO2 · 0.41 km · 4:53/km (7:51/mi, 12.30 km/h, 7.65 mph) · HR 176/188', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l20', label: 'Recovery · 2 min · 0.16 km · 12:27/km (20:02/mi, 4.82 km/h, 3.00 mph) · HR 160/189', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l21', label: 'R3 · 1 min VO2 · 0.23 km · 4:26/km (7:07/mi, 13.56 km/h, 8.42 mph) · HR 170/187', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l22', label: 'Recovery · 2 min · 0.17 km · 11:48/km (19:00/mi, 5.08 km/h, 3.16 mph) · HR 160/187', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l23', label: 'Cool-down · 1.00 km · 8:04 · 8:04/km (12:59/mi, 7.44 km/h, 4.62 mph) · HR 157/165', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l24', label: 'Cool-down · 0.03 km · 0:14 · 8:24/km (13:30/mi, 7.15 km/h, 4.44 mph) · HR 156/157', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'gt', label: 'Totals · 7.60 km / 4.72 mi · 54:50 · 7:13/km (11:36/mi, 5.17 mph) · HR 156/191 · Z1 1:03 · Z2 11:52 · Z3 16:06 · Z4 14:32 · Z5 11:05 · 773 kcal', fields: ['time', 'avgHr', 'notes'] },
+        ],
+      },
+    ],
+  };
+
+  // Tue 12/22 · Week 11 · Garmin Indoor Cycling G 25479266226. No Marchon card received; not inventing a prescription.
+  SESSIONS.w11_tue = {
+    name: 'Indoor Cycling',
+    duration: 'Garmin 12/22 · start 5:50 PM PT · indoor cycling · 24:05 · no distance recorded · HR 106/118 · below Z1 6:58 · Z1 17:10 · Z2–Z5 0 · 204 kcal · G 25479266226 · no Marchon card received',
+    blocks: [
+      {
+        id: 'g', title: 'Garmin totals', meta: 'Indoor cycling · 24:05 · HR 106/118 · 204 kcal · G 25479266226',
+        cues: 'Garmin Indoor Cycling G 25479266226, start 5:50:52 PM PT (01:50:52 UTC Dec 23). 24:05 (1445 s), 204 kcal (BMR 42). No distance recorded, so no pace or speed. HR avg 106 / max 118 / min 83 (chest strap, max HR 200). Zones from the HR stream on the chest-strap ranges (Z1 100-118, Z2 119-138, Z3 139-158, Z4 159-178, Z5 179+): below 100 6:58 - Z1 17:10 - Z2 0 - Z3 0 - Z4 0 - Z5 0. Garmin recorded one lap for the whole session. HR by 5-minute block (avg/max): 0-5 93/100; 5-10 103/117; 10-15 111/117; 15-20 113/118; 20-25 112/117. No Marchon card for Week 11 Tuesday is logged, so no prescription is invented. This was easy: avg HR 106 in Z1, max 118 at the top of Z1, nothing in Z2 or above, lighter than an easy-day target (RPE 4-5, low to mid 140s fine).',
+        sets: [
+          { id: 'l1', label: 'Lap 1 · whole session · 24:05 · no distance · HR 106/118', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b1', label: '0-5 min · HR avg 93 / max 100', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b2', label: '5-10 min · HR avg 103 / max 117', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b3', label: '10-15 min · HR avg 111 / max 117', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b4', label: '15-20 min · HR avg 113 / max 118', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b5', label: '20-25 min · HR avg 112 / max 117', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'gt', label: 'Totals · 24:05 · no distance · HR 106/118 · below Z1 6:58 · Z1 17:10 · Z2–Z5 0 · 204 kcal', fields: ['time', 'avgHr', 'notes'] },
+        ],
+      },
+    ],
+  };
+
+  // Mon 12/21 · Week 11 · Garmin Strength Training G 25468983902. No Marchon card received; not inventing a prescription.
+  SESSIONS.w11_mon = {
+    name: 'Strength Training',
+    duration: 'Garmin 12/21 · start 6:46 PM PT · Strength Training · 1:19:08 elapsed (moving 35:56) · 19 sets / 206 reps · HR 102/139 · below Z1 34:41 · Z1 33:00 · Z2 11:22 · Z3 0:06 · Z4 0 · Z5 0 · 494 kcal · G 25468983902 · exercises/weights not identified · no Marchon card received',
+    blocks: [
+      {
+        id: 'g', title: 'Garmin totals', meta: 'Strength · 1:19:08 · 19 sets / 206 reps · HR 102/139 · 494 kcal · G 25468983902',
+        cues: 'Garmin Strength Training G 25468983902, start 6:46:00 PM PT (02:46:00 UTC Dec 22). 1:19:08 elapsed (4748 s, moving 35:56), 494 kcal (BMR 120), HR avg 102 / max 139 / min 60 (chest strap, max HR 200). Zones from the HR stream on the chest-strap ranges (Z1 100-118, Z2 119-138, Z3 139-158, Z4 159-178, Z5 179+): below 100 34:41 - Z1 33:00 - Z2 11:22 - Z3 0:06 - Z4 0 - Z5 0. 19 sets, 206 reps. Per-set reps: 25, 6, 4, 6, 5, 7, 6, 9, 15, 20, 0, 11, 11, 0, 26, 21, 11, 10, 13. Garmin did not identify exercises or weights reliably. No Marchon card for Week 11 Monday is logged, so no prescription is invented. Low HR is normal for strength.',
+        sets: [
+          { id: 's1', label: 'Set 1 · 25 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's2', label: 'Set 2 · 6 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's3', label: 'Set 3 · 4 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's4', label: 'Set 4 · 6 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's5', label: 'Set 5 · 5 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's6', label: 'Set 6 · 7 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's7', label: 'Set 7 · 6 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's8', label: 'Set 8 · 9 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's9', label: 'Set 9 · 15 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's10', label: 'Set 10 · 20 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's11', label: 'Set 11 · 0 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's12', label: 'Set 12 · 11 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's13', label: 'Set 13 · 11 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's14', label: 'Set 14 · 0 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's15', label: 'Set 15 · 26 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's16', label: 'Set 16 · 21 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's17', label: 'Set 17 · 11 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's18', label: 'Set 18 · 10 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's19', label: 'Set 19 · 13 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 'gt', label: 'Totals · 1:19:08 · 19 sets / 206 reps · HR 102/139 · below Z1 34:41 · Z1 33:00 · Z2 11:22 · Z3 0:06 · 494 kcal', fields: ['time', 'avgHr', 'notes'] },
+        ],
+      },
+    ],
+  };
+
   // Sun 12/20 · Week 10 · Garmin treadmill run G 25458342444. No Marchon card received; not inventing a prescription.
   SESSIONS.w10_sun = {
     name: 'Treadmill run',
@@ -2314,7 +2428,7 @@
   let selectedSessionId = (TODAY_DAY && state.todayOverrideDate !== REAL_TODAY) ? TODAY_DAY.id : (
     (state.todayOverrideSession && SESSIONS[state.todayOverrideSession]) ? state.todayOverrideSession : (
     REAL_TODAY === '2026-10-15' ? DEFAULT_SESSION_FOR_TODAY :
-    (TODAY_DAY || {}).id || (REAL_TODAY >= WEEK10[0].date ? WEEK10[0].id : REAL_TODAY >= WEEK9[0].date ? WEEK9[0].id : REAL_TODAY >= WEEK8[0].date ? WEEK8[0].id : REAL_TODAY >= WEEK7[0].date ? WEEK7[0].id : REAL_TODAY >= WEEK6[0].date ? WEEK6[0].id : REAL_TODAY >= WEEK5[0].date ? WEEK5[0].id : REAL_TODAY >= WEEK4[0].date ? WEEK4[0].id : REAL_TODAY >= WEEK3[0].date ? WEEK3[0].id : REAL_TODAY >= WEEK2[0].date ? WEEK2[0].id : DEFAULT_SESSION_FOR_TODAY)
+    (TODAY_DAY || {}).id || (REAL_TODAY >= WEEK11[0].date ? WEEK11[0].id : REAL_TODAY >= WEEK10[0].date ? WEEK10[0].id : REAL_TODAY >= WEEK9[0].date ? WEEK9[0].id : REAL_TODAY >= WEEK8[0].date ? WEEK8[0].id : REAL_TODAY >= WEEK7[0].date ? WEEK7[0].id : REAL_TODAY >= WEEK6[0].date ? WEEK6[0].id : REAL_TODAY >= WEEK5[0].date ? WEEK5[0].id : REAL_TODAY >= WEEK4[0].date ? WEEK4[0].id : REAL_TODAY >= WEEK3[0].date ? WEEK3[0].id : REAL_TODAY >= WEEK2[0].date ? WEEK2[0].id : DEFAULT_SESSION_FOR_TODAY)
   ));
   function dayFor(id) { return ALL_DAYS.find(d => d.id === id); }
   let selectedWeek = (dayFor(selectedSessionId) || {}).week || 8;
