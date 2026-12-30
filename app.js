@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.80 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.81 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.80';
+  const APP_VERSION = '2.1.81';
 
   function start(BOOT) {
 
@@ -99,9 +99,10 @@
   ];
 
 
-  // Phase 6 Week 12 (Mon Dec 28, 2026-Sun Jan 3, 2027). Ids prefixed w12_. Mon 12/28 Garmin Strength Training G 25539209635 (no Marchon card received).
+  // Phase 6 Week 12 (Mon Dec 28, 2026-Sun Jan 3, 2027). Ids prefixed w12_. Mon 12/28 Garmin Strength Training G 25539209635 (no Marchon card received). Tue 12/29 Garmin Easy Conditioning run G 25551011448.
   const WEEK12 = [
     { id: 'w12_mon', date: '2026-12-28', dow: 'Mon', short: '12/28', title: 'Strength Training', subtitle: 'Garmin 12/28 · start 5:32 PM PT · Strength Training · 1:26:32 elapsed (moving 35:26) · 17 sets / 239 reps · HR 102/146 · below Z1 41:36 · Z1 29:36 · Z2 14:18 · Z3 1:03 · Z4 0 · Z5 0 · 535 kcal · G 25539209635 · exercises/weights not identified · no Marchon card received', type: 'strength' },
+    { id: 'w12_tue', date: '2026-12-29', dow: 'Tue', short: '12/29', title: 'Easy Conditioning (run)', subtitle: '✓ Done 12/29 · start 5:59 PM PT · Garmin running · 6.81 km / 4.23 mi · 55:08 timer (elapsed 55:59, moving 54:44) · 8:06/km (13:02/mi, 7.41 km/h, 4.60 mph) · HR 138/169 · below Z1 0:19 · Z1 1:50 · Z2 30:27 · Z3 19:09 · Z4 3:23 · Z5 0 · 654 kcal · G 25551011448 · watch workout Easy Conditioning: pogo, 10 min easy, 8 × (3 min base + 30 s relaxed fast + 1:30 easy), 5 min easy · base HR 133–139 · 1:30 easy segments later avg 151–154', type: 'conditioning' },
   ];
 
   // Phase 6 Week 11 (Mon Dec 21-Sun Dec 27, 2026). Ids prefixed w11_. Mon 12/21 Garmin Strength G 25468983902. Tue 12/22 Garmin Indoor Cycling G 25479266226. Wed 12/23 Garmin Interval Conditioning G 25488757459.
