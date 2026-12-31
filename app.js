@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.81 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.82 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.81';
+  const APP_VERSION = '2.1.82';
 
   function start(BOOT) {
 
@@ -99,10 +99,11 @@
   ];
 
 
-  // Phase 6 Week 12 (Mon Dec 28, 2026-Sun Jan 3, 2027). Ids prefixed w12_. Mon 12/28 Garmin Strength Training G 25539209635 (no Marchon card received). Tue 12/29 Garmin Easy Conditioning run G 25551011448.
+  // Phase 6 Week 12 (Mon Dec 28, 2026-Sun Jan 3, 2027). Ids prefixed w12_. Mon 12/28 Garmin Strength Training G 25539209635 (no Marchon card received). Tue 12/29 Garmin Easy Conditioning run G 25551011448. Wed 12/30 Garmin Full Body 2 (Bench Focused) G 25558098680.
   const WEEK12 = [
     { id: 'w12_mon', date: '2026-12-28', dow: 'Mon', short: '12/28', title: 'Strength Training', subtitle: 'Garmin 12/28 · start 5:32 PM PT · Strength Training · 1:26:32 elapsed (moving 35:26) · 17 sets / 239 reps · HR 102/146 · below Z1 41:36 · Z1 29:36 · Z2 14:18 · Z3 1:03 · Z4 0 · Z5 0 · 535 kcal · G 25539209635 · exercises/weights not identified · no Marchon card received', type: 'strength' },
     { id: 'w12_tue', date: '2026-12-29', dow: 'Tue', short: '12/29', title: 'Easy Conditioning (run)', subtitle: '✓ Done 12/29 · start 5:59 PM PT · Garmin running · 6.81 km / 4.23 mi · 55:08 timer (elapsed 55:59, moving 54:44) · 8:06/km (13:02/mi, 7.41 km/h, 4.60 mph) · HR 138/169 · below Z1 0:19 · Z1 1:50 · Z2 30:27 · Z3 19:09 · Z4 3:23 · Z5 0 · 654 kcal · G 25551011448 · watch workout Easy Conditioning: pogo, 10 min easy, 8 × (3 min base + 30 s relaxed fast + 1:30 easy), 5 min easy · base HR 133–139 · 1:30 easy segments later avg 151–154', type: 'conditioning' },
+    { id: 'w12_wed', date: '2026-12-30', dow: 'Wed', short: '12/30', title: 'Full Body 2 (Bench Focused)', subtitle: '✓ Done 12/30 · start 7:53 AM PT · Garmin strength · 1:13:13 timer (elapsed 1:14:35, moving 1:02:40) · 23 active sets / 139 reps · HR 105/151 · below Z1 29:00 · Z1 35:00 · Z2 4:18 · Z3 6:17 · Z4 0 · Z5 0 · 515 kcal · G 25558098680 · watch workout Full Body 2 (Bench Focused) · weights not recorded', type: 'strength' },
   ];
 
   // Phase 6 Week 11 (Mon Dec 21-Sun Dec 27, 2026). Ids prefixed w11_. Mon 12/21 Garmin Strength G 25468983902. Tue 12/22 Garmin Indoor Cycling G 25479266226. Wed 12/23 Garmin Interval Conditioning G 25488757459.
@@ -2209,6 +2210,50 @@
     ],
   };
 
+
+
+  // Wed 12/30 · Week 12 · Garmin Full Body 2 (Bench Focused) G 25558098680. Matched to the watch workout.
+  SESSIONS.w12_wed = {
+    name: 'Full Body 2 (Bench Focused)',
+    duration: 'Garmin 12/30 · start 7:53 AM PT · Full Body 2 (Bench Focused) · 1:13:13 timer (elapsed 1:14:35, moving 1:02:40) · 23 active sets / 139 reps · HR 105/151 · below Z1 29:00 · Z1 35:00 · Z2 4:18 · Z3 6:17 · Z4 0 · Z5 0 · 515 kcal · G 25558098680 · weights not recorded',
+    blocks: [
+      {
+        id: 'rx', title: 'Watch workout · Full Body 2 (Bench Focused)', meta: 'Warm-up 6 min AMRAP · A bench 4×3 · B Hatfield split squat 3×8-10 · C ham curl + lateral raise 3 sets · D preacher curl + skull crusher 3 sets · E calf raise + crunches 3 sets',
+        cues: 'From the Garmin workout attached to this activity, Hybrid: Full Body 2 (Bench Focused). Warm up: 6 min AMRAP of 8/6 cal Ski Erg, 8 alternating DB bench press, 10 wide-grip pulldown. Step A: barbell bench press, straight sets, 4×3, 2 min rest. Step B: barbell Hatfield split squat, 3×8-10, 2 min rest. Step C superset: machine lying prone hamstring curl 10-15 and DB standing lateral raise 12-15, 3 sets, 2 min rest. Step D superset: EZ-bar preacher curl 10-15 and DB skull crusher 10-15, 3 sets, 1 min rest. Step E superset: single-leg calf raise 12-15 and crunches 12-20, 3 sets, 1 min rest. No separate Marchon screenshot for Week 12 Wednesday. Weights were not recorded.',
+        sets: [],
+      },
+      {
+        id: 'g', title: 'Garmin totals', meta: 'Strength · 1:13:13 · 23 active sets / 139 reps · HR 105/151 · 515 kcal · G 25558098680',
+        cues: 'Garmin G 25558098680, Hybrid: Full Body 2 (Bench Focus), start 7:53:54 AM PT (15:53:54 UTC Dec 30). 1:13:13 timer (4393 s, elapsed 1:14:35, moving 1:02:40), 515 kcal (BMR 117), HR avg 105 / max 151 / min 77 (chest strap, max HR 200). Zones from the HR stream over the elapsed recording, chest-strap ranges (Z1 100-118, Z2 119-138, Z3 139-158, Z4 159-178, Z5 179+): below 100 29:00 - Z1 35:00 - Z2 4:18 - Z3 6:17 - Z4 0 - Z5 0. Garmin counted 23 active sets and 139 reps; weights were not recorded. One Garmin lap for the whole session. No distance, so no pace. Strength session: low HR is normal. HR rose late, avg 126 then 144 in the last two 5-minute blocks, max 151.',
+        sets: [
+          { id: 's1', label: 'Warm-up · 6 min AMRAP · 22 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's2', label: 'Bench press 1/4 · prescribed 3 · recorded 5 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's3', label: 'Bench press 2/4 · prescribed 3 · recorded 4 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's4', label: 'Bench press 3/4 · prescribed 3 · recorded 3 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's5', label: 'Bench press 4/4 · prescribed 3 · recorded 4 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's6', label: 'Hatfield split squat 1/3 · prescribed 8-10 · recorded 11 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's7', label: 'Hatfield split squat 2/3 · prescribed 8-10 · recorded 21 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's8', label: 'Hatfield split squat 3/3 · prescribed 8-10 · recorded 4 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's9', label: 'Lying prone hamstring curl 1/3 · prescribed 10-15 · recorded 13 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's10', label: 'Standing lateral raise 1/3 · prescribed 12-15 · recorded 5 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's11', label: 'Lying prone hamstring curl 2/3 · prescribed 10-15 · recorded 12 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's12', label: 'Standing lateral raise 2/3 · prescribed 12-15 · recorded 0 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's13', label: 'Lying prone hamstring curl 3/3 · prescribed 10-15 · recorded 0 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's14', label: 'Standing lateral raise 3/3 · prescribed 12-15 · recorded 12 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's15', label: 'EZ-bar preacher curl 1/3 · prescribed 10-15 · recorded 4 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's16', label: 'DB skull crusher 1/3 · prescribed 10-15 · recorded 11 reps', fields: ['reps', 'weight', 'notes'] },
+          { id: 's17', label: 'EZ-bar preacher curl 2/3 · recorded 0 reps · 0.8 s', fields: ['reps', 'weight', 'notes'] },
+          { id: 's18', label: 'DB skull crusher 2/3 · recorded 0 reps · 0.8 s', fields: ['reps', 'weight', 'notes'] },
+          { id: 's19', label: 'EZ-bar preacher curl 3/3 · recorded 0 reps · 1.2 s', fields: ['reps', 'weight', 'notes'] },
+          { id: 's20', label: 'DB skull crusher 3/3 · recorded 0 reps · 1.6 s', fields: ['reps', 'weight', 'notes'] },
+          { id: 's21', label: 'Single-leg calf raise · recorded 0 reps · 1.3 s', fields: ['reps', 'weight', 'notes'] },
+          { id: 's22', label: 'Crunches · recorded 0 reps · 1.1 s', fields: ['reps', 'weight', 'notes'] },
+          { id: 's23', label: 'Single-leg calf raise · recorded 8 reps · 9:24', fields: ['reps', 'weight', 'notes'] },
+          { id: 'gt', label: 'Totals · 1:13:13 · 23 active sets / 139 reps · HR 105/151 · below Z1 29:00 · Z1 35:00 · Z2 4:18 · Z3 6:17 · 515 kcal', fields: ['time', 'avgHr', 'notes'] },
+        ],
+      },
+    ],
+  };
 
   // Mon 12/28 · Week 12 · Garmin Strength Training G 25539209635. No Marchon card received; not inventing a prescription.
   SESSIONS.w12_mon = {
