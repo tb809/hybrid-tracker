@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.82 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.83 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.82';
+  const APP_VERSION = '2.1.83';
 
   function start(BOOT) {
 
@@ -99,11 +99,12 @@
   ];
 
 
-  // Phase 6 Week 12 (Mon Dec 28, 2026-Sun Jan 3, 2027). Ids prefixed w12_. Mon 12/28 Garmin Strength Training G 25539209635 (no Marchon card received). Tue 12/29 Garmin Easy Conditioning run G 25551011448. Wed 12/30 Garmin Full Body 2 (Bench Focused) G 25558098680.
+  // Phase 6 Week 12 (Mon Dec 28, 2026-Sun Jan 3, 2027). Ids prefixed w12_. Mon 12/28 Garmin Strength Training G 25539209635 (no Marchon card received). Tue 12/29 Garmin Easy Conditioning run G 25551011448. Wed 12/30 Garmin Full Body 2 (Bench Focused) G 25558098680. Thu 12/31 Garmin Interval Conditioning G 25570978049.
   const WEEK12 = [
     { id: 'w12_mon', date: '2026-12-28', dow: 'Mon', short: '12/28', title: 'Strength Training', subtitle: 'Garmin 12/28 · start 5:32 PM PT · Strength Training · 1:26:32 elapsed (moving 35:26) · 17 sets / 239 reps · HR 102/146 · below Z1 41:36 · Z1 29:36 · Z2 14:18 · Z3 1:03 · Z4 0 · Z5 0 · 535 kcal · G 25539209635 · exercises/weights not identified · no Marchon card received', type: 'strength' },
     { id: 'w12_tue', date: '2026-12-29', dow: 'Tue', short: '12/29', title: 'Easy Conditioning (run)', subtitle: '✓ Done 12/29 · start 5:59 PM PT · Garmin running · 6.81 km / 4.23 mi · 55:08 timer (elapsed 55:59, moving 54:44) · 8:06/km (13:02/mi, 7.41 km/h, 4.60 mph) · HR 138/169 · below Z1 0:19 · Z1 1:50 · Z2 30:27 · Z3 19:09 · Z4 3:23 · Z5 0 · 654 kcal · G 25551011448 · watch workout Easy Conditioning: pogo, 10 min easy, 8 × (3 min base + 30 s relaxed fast + 1:30 easy), 5 min easy · base HR 133–139 · 1:30 easy segments later avg 151–154', type: 'conditioning' },
     { id: 'w12_wed', date: '2026-12-30', dow: 'Wed', short: '12/30', title: 'Full Body 2 (Bench Focused)', subtitle: '✓ Done 12/30 · start 7:53 AM PT · Garmin strength · 1:13:13 timer (elapsed 1:14:35, moving 1:02:40) · 23 active sets / 139 reps · HR 105/151 · below Z1 29:00 · Z1 35:00 · Z2 4:18 · Z3 6:17 · Z4 0 · Z5 0 · 515 kcal · G 25558098680 · watch workout Full Body 2 (Bench Focused) · weights not recorded', type: 'strength' },
+    { id: 'w12_thu', date: '2026-12-31', dow: 'Thu', short: '12/31', title: 'Interval Conditioning', subtitle: '✓ Done 12/31 · outdoor San Francisco · start 11:21 AM PT · 6.88 km / 4.27 mi · 52:32 timer (elapsed 52:41, moving 52:10) · 7:38/km (12:18/mi, 7.85 km/h, 4.88 mph) · HR 142/177 · below Z1 0:19 · Z1 4:29 · Z2 20:15 · Z3 15:23 · Z4 12:07 · Z5 0 · 656 kcal · G 25570978049 · 12 × 45 s VO2 with 1:15 easy, 3 min midpoint · work reps 4:27/km (7:09/mi, 8.39 mph) · rep avg HR 148–158', type: 'conditioning' },
   ];
 
   // Phase 6 Week 11 (Mon Dec 21-Sun Dec 27, 2026). Ids prefixed w11_. Mon 12/21 Garmin Strength G 25468983902. Tue 12/22 Garmin Indoor Cycling G 25479266226. Wed 12/23 Garmin Interval Conditioning G 25488757459.
@@ -2211,6 +2212,63 @@
   };
 
 
+
+
+  // Thu 12/31 · Week 12 · Garmin Interval Conditioning G 25570978049. Watch workout is Hybrid Interval Conditioning.
+  SESSIONS.w12_thu = {
+    name: 'Interval Conditioning',
+    duration: 'Garmin 12/31 · start 11:21 AM PT · outdoor San Francisco · 6.88 km / 4.27 mi · 52:32 timer (elapsed 52:41, moving 52:10) · 7:38/km (12:18/mi, 7.85 km/h, 4.88 mph) · HR 142/177 · below Z1 0:19 · Z1 4:29 · Z2 20:15 · Z3 15:23 · Z4 12:07 · Z5 0 · 656 kcal · G 25570978049 · 12 × 45 s VO2',
+    blocks: [
+      {
+        id: 'plan', title: 'Watch workout · Hybrid Interval Conditioning', meta: 'Pogo 1-2 reps · 15 min easy warm-up · 6 × (45 s VO2 + 1:15 easy) · 3 min easy · 6 × (45 s VO2 + 1:15 easy) · 10 min easy cool-down',
+        cues: 'From the Garmin workout attached to this activity (Hybrid: Interval Conditioning - Interval Conditioning, workout 1808240043). Running option: Pogo Jump Series 1-2 reps. Warm up 15 min easy. Intervals set 1 repeat 6x: 45 s VO2 max, 1:15 easy. Midpoint recovery 3 min easy. Intervals set 2 repeat 6x: 45 s VO2 max, 1:15 easy. Cool down 10 min easy. Bike option was not used. No separate Marchon screenshot for Week 12 Thursday.',
+        sets: [
+          { id: 'p1', label: 'Prescription · Pogo Jump Series 1-2 reps, then 15 min easy warm-up', fields: ['notes'] },
+          { id: 'p2', label: 'Prescription · 6 × (45 s VO2 max + 1:15 easy), 3 min easy midpoint, 6 × (45 s VO2 max + 1:15 easy)', fields: ['notes'] },
+          { id: 'p3', label: 'Prescription · 10 min easy cool-down', fields: ['notes'] },
+        ],
+      },
+      {
+        id: 'g', title: 'Garmin totals', meta: 'Outdoor run · 6.88 km / 4.27 mi · 52:32 · HR 142/177 · 656 kcal · G 25570978049',
+        cues: 'Garmin running G 25570978049, "San Francisco - Hybrid: Interval Conditioning -", start 11:21:10 AM PT (19:21:10 UTC). 6.88 km (4.27 mi) in 52:32 timer (3152 s; elapsed 52:41; moving 52:10), 656 kcal (BMR 82). Timer pace 7:38/km (12:18/mi, 7.85 km/h, 4.88 mph); moving pace 7:35/km (12:12/mi, 7.91 km/h, 4.91 mph). HR avg 142 / max 177 / min 83 (chest strap, max HR 200). Zones (Garmin; Z1 100-118, Z2 119-138, Z3 139-158, Z4 159-178, Z5 179+): below 100 0:19 - Z1 4:29 - Z2 20:15 - Z3 15:23 - Z4 12:07 - Z5 0. GPS track saved in San Francisco. All 12 × 45 s VO2 reps completed. Work reps together 2.02 km in 9:00, 4:27/km (7:09/mi, 13.50 km/h, 8.39 mph). Set 1 work 1.01 km, 4:28/km (7:11/mi, 8.36 mph), avg HR 148-154. Set 2 work 1.02 km, 4:26/km (7:08/mi, 8.42 mph), avg HR 148-158. Warm-up 15:00, 1.90 km, 7:53/km (12:42/mi, 7.61 km/h, 4.73 mph), HR 124-131. Cool-down 10:17, 1.41 km, 7:17/km (11:44/mi, 8.23 km/h, 5.11 mph), HR 149-156. Intervals are the hard day. Work-rep average HR stayed 148-158 (Z3), with peaks in Z4 (164-177) and no time in Z5. Rep pace averaged faster than the 4:49/km 10-minute test pace. Cool-down HR stayed around 151-156 (Z3), not fully easy.',
+        sets: [
+          { id: 'l1', label: 'Pogo · 20.8 m · 0:14 · 10:51/km (17:28/mi, 5.53 km/h, 3.44 mph) · HR 95/108', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l2', label: 'Pogo · 2 m · 0:02 · 13:22/km (21:31/mi, 4.49 km/h, 2.79 mph) · HR 110/110', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l3', label: 'Warm-up · 1.00 km · 7:52 timer (elapsed 8:00, about 8 s paused) · 7:52/km (12:39/mi, 7.63 km/h, 4.74 mph) · HR 124/133', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l4', label: 'Warm-up · 901.6 m · 7:08 · 7:55/km (12:44/mi, 7.58 km/h, 4.71 mph) · HR 131/137', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l5', label: 'Set 1 rep 1 · 45 s VO2 · 154.3 m · 0:45 · 4:52/km (7:49/mi, 12.34 km/h, 7.67 mph) · HR 153/164', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l6', label: 'Set 1 recovery 1 · 1:15 easy · 104.9 m · 1:15 · 11:55/km (19:10/mi, 5.04 km/h, 3.13 mph) · HR 138/164', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l7', label: 'Set 1 rep 2 · 45 s VO2 · 180.7 m · 0:45 · 4:09/km (6:41/mi, 14.45 km/h, 8.98 mph) · HR 149/165', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l8', label: 'Set 1 recovery 2 · 1:15 easy · 111.3 m · 1:15 · 11:14/km (18:05/mi, 5.34 km/h, 3.32 mph) · HR 141/164', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l9', label: 'Set 1 rep 3 · 45 s VO2 · 171.5 m · 0:45 · 4:22/km (7:02/mi, 13.72 km/h, 8.52 mph) · HR 151/170', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l10', label: 'Set 1 recovery 3 · 1:15 easy · 108.8 m · 1:15 · 11:29/km (18:29/mi, 5.22 km/h, 3.25 mph) · HR 147/171', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l11', label: 'Set 1 rep 4 · 45 s VO2 · 167.2 m · 0:45 · 4:29/km (7:13/mi, 13.38 km/h, 8.31 mph) · HR 148/171', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l12', label: 'Set 1 recovery 4 · 1:15 easy · 93.8 m · 1:15 (moving 0:59) · 13:19/km (21:26/mi, 4.50 km/h, 2.80 mph) · HR 150/172', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l13', label: 'Set 1 rep 5 · 45 s VO2 · 162.1 m · 0:45 · 4:38/km (7:27/mi, 12.97 km/h, 8.06 mph) · HR 154/174', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l14', label: 'Set 1 recovery 5 · 1:15 easy · 98 m · 1:15 · 12:45/km (20:32/mi, 4.70 km/h, 2.92 mph) · HR 151/176', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l15', label: 'Set 1 rep 6 · 45 s VO2 · 172.8 m · 0:45 · 4:20/km (6:59/mi, 13.82 km/h, 8.59 mph) · HR 152/173', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l16', label: 'Set 1 recovery 6 · 1:15 easy · 96.8 m · 1:15 · 12:54/km (20:46/mi, 4.65 km/h, 2.89 mph) · HR 153/175', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l17', label: 'Midpoint recovery · 3 min easy · 226.5 m · 3:00 · 13:15/km (21:19/mi, 4.53 km/h, 2.81 mph) · HR 116/126', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l18', label: 'Set 2 rep 1 · 45 s VO2 · 164.2 m · 0:45 · 4:34/km (7:21/mi, 13.14 km/h, 8.16 mph) · HR 148/165', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l19', label: 'Set 2 recovery 1 · 1:15 easy · 109.6 m · 1:15 · 11:24/km (18:21/mi, 5.26 km/h, 3.27 mph) · HR 145/169', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l20', label: 'Set 2 rep 2 · 45 s VO2 · 170.6 m · 0:45 · 4:24/km (7:05/mi, 13.65 km/h, 8.48 mph) · HR 152/170', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l21', label: 'Set 2 recovery 2 · 1:15 easy · 114.3 m · 1:15 · 10:56/km (17:36/mi, 5.48 km/h, 3.41 mph) · HR 153/172', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l22', label: 'Set 2 rep 3 · 45 s VO2 · 170.7 m · 0:45 · 4:24/km (7:04/mi, 13.66 km/h, 8.49 mph) · HR 156/173', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l23', label: 'Set 2 recovery 3 · 1:15 easy · 117.1 m · 1:15 · 10:40/km (17:11/mi, 5.62 km/h, 3.49 mph) · HR 152/175', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l24', label: 'Set 2 rep 4 · 45 s VO2 · 171 m · 0:45 · 4:23/km (7:03/mi, 13.68 km/h, 8.50 mph) · HR 158/174', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l25', label: 'Set 2 recovery 4 · 1:15 easy · 112 m · 1:15 · 11:10/km (17:58/mi, 5.37 km/h, 3.34 mph) · HR 153/175', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l26', label: 'Set 2 rep 5 · 45 s VO2 · 171 m · 0:45 · 4:23/km (7:04/mi, 13.68 km/h, 8.50 mph) · HR 157/173', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l27', label: 'Set 2 recovery 5 · 1:15 easy · 113.9 m · 1:15 · 10:59/km (17:40/mi, 5.47 km/h, 3.40 mph) · HR 153/177', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l28', label: 'Set 2 rep 6 · 45 s VO2 · 168.5 m · 0:45 · 4:27/km (7:10/mi, 13.48 km/h, 8.38 mph) · HR 157/175', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l29', label: 'Set 2 recovery 6 · 1:15 easy · 111 m · 1:15 · 11:16/km (18:07/mi, 5.33 km/h, 3.31 mph) · HR 157/177', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l30', label: 'Cool-down · 1.00 km · 7:17 · 7:17/km (11:43/mi, 8.24 km/h, 5.12 mph) · HR 156/162', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l31', label: 'Cool-down · 379.7 m · 2:43 · 7:10/km (11:31/mi, 8.38 km/h, 5.21 mph) · HR 151/161', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'l32', label: 'Cool-down end · 31.3 m · 0:17 · 9:10/km (14:45/mi, 6.55 km/h, 4.07 mph) · HR 149/151', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'gt', label: 'Totals · 6.88 km / 4.27 mi · 52:32 · 7:38/km (12:18/mi, 4.88 mph) · HR 142/177 · below Z1 0:19 · Z1 4:29 · Z2 20:15 · Z3 15:23 · Z4 12:07 · Z5 0 · 656 kcal', fields: ['time', 'avgHr', 'notes'] },
+        ],
+      },
+    ],
+  };
 
   // Wed 12/30 · Week 12 · Garmin Full Body 2 (Bench Focused) G 25558098680. Matched to the watch workout.
   SESSIONS.w12_wed = {
