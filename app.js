@@ -1,10 +1,10 @@
-/* Hybrid Tracker v2.1.83 — Phase 6 Weeks 1–3 — Terry Baggett
+/* Hybrid Tracker v2.1.84 — Phase 6 Weeks 1–3 — Terry Baggett
    Local-first: every tap is written to IndexedDB (db.js) + a localStorage mirror,
    queued in an outbox and synced to Supabase when configured (sync.js).
    Distances stored as km; always displayed as km · /km · mi · /mi. */
 (function () {
   'use strict';
-  const APP_VERSION = '2.1.83';
+  const APP_VERSION = '2.1.84';
 
   function start(BOOT) {
 
@@ -99,12 +99,13 @@
   ];
 
 
-  // Phase 6 Week 12 (Mon Dec 28, 2026-Sun Jan 3, 2027). Ids prefixed w12_. Mon 12/28 Garmin Strength Training G 25539209635 (no Marchon card received). Tue 12/29 Garmin Easy Conditioning run G 25551011448. Wed 12/30 Garmin Full Body 2 (Bench Focused) G 25558098680. Thu 12/31 Garmin Interval Conditioning G 25570978049.
+  // Phase 6 Week 12 (Mon Dec 28, 2026-Sun Jan 3, 2027). Ids prefixed w12_. Mon 12/28 Garmin Strength Training G 25539209635 (no Marchon card received). Tue 12/29 Garmin Easy Conditioning run G 25551011448. Wed 12/30 Garmin Full Body 2 (Bench Focused) G 25558098680. Thu 12/31 Garmin Interval Conditioning G 25570978049. Fri 1/01 Garmin Indoor Cycling G 25579899291.
   const WEEK12 = [
     { id: 'w12_mon', date: '2026-12-28', dow: 'Mon', short: '12/28', title: 'Strength Training', subtitle: 'Garmin 12/28 · start 5:32 PM PT · Strength Training · 1:26:32 elapsed (moving 35:26) · 17 sets / 239 reps · HR 102/146 · below Z1 41:36 · Z1 29:36 · Z2 14:18 · Z3 1:03 · Z4 0 · Z5 0 · 535 kcal · G 25539209635 · exercises/weights not identified · no Marchon card received', type: 'strength' },
     { id: 'w12_tue', date: '2026-12-29', dow: 'Tue', short: '12/29', title: 'Easy Conditioning (run)', subtitle: '✓ Done 12/29 · start 5:59 PM PT · Garmin running · 6.81 km / 4.23 mi · 55:08 timer (elapsed 55:59, moving 54:44) · 8:06/km (13:02/mi, 7.41 km/h, 4.60 mph) · HR 138/169 · below Z1 0:19 · Z1 1:50 · Z2 30:27 · Z3 19:09 · Z4 3:23 · Z5 0 · 654 kcal · G 25551011448 · watch workout Easy Conditioning: pogo, 10 min easy, 8 × (3 min base + 30 s relaxed fast + 1:30 easy), 5 min easy · base HR 133–139 · 1:30 easy segments later avg 151–154', type: 'conditioning' },
     { id: 'w12_wed', date: '2026-12-30', dow: 'Wed', short: '12/30', title: 'Full Body 2 (Bench Focused)', subtitle: '✓ Done 12/30 · start 7:53 AM PT · Garmin strength · 1:13:13 timer (elapsed 1:14:35, moving 1:02:40) · 23 active sets / 139 reps · HR 105/151 · below Z1 29:00 · Z1 35:00 · Z2 4:18 · Z3 6:17 · Z4 0 · Z5 0 · 515 kcal · G 25558098680 · watch workout Full Body 2 (Bench Focused) · weights not recorded', type: 'strength' },
     { id: 'w12_thu', date: '2026-12-31', dow: 'Thu', short: '12/31', title: 'Interval Conditioning', subtitle: '✓ Done 12/31 · outdoor San Francisco · start 11:21 AM PT · 6.88 km / 4.27 mi · 52:32 timer (elapsed 52:41, moving 52:10) · 7:38/km (12:18/mi, 7.85 km/h, 4.88 mph) · HR 142/177 · below Z1 0:19 · Z1 4:29 · Z2 20:15 · Z3 15:23 · Z4 12:07 · Z5 0 · 656 kcal · G 25570978049 · 12 × 45 s VO2 with 1:15 easy, 3 min midpoint · work reps 4:27/km (7:09/mi, 8.39 mph) · rep avg HR 148–158', type: 'conditioning' },
+    { id: 'w12_fri', date: '2027-01-01', dow: 'Fri', short: '1/01', title: 'Indoor Cycling', subtitle: 'Garmin 1/01 · start 10:21 AM PT · indoor cycling · 35:22 · no distance recorded · HR 104/121 · below Z1 9:56 · Z1 25:04 · Z2 0:22 · Z3–Z5 0 · 264 kcal · G 25579899291 · easy, mostly Z1 · typical Friday rest day · no Marchon card received', type: 'conditioning' },
   ];
 
   // Phase 6 Week 11 (Mon Dec 21-Sun Dec 27, 2026). Ids prefixed w11_. Mon 12/21 Garmin Strength G 25468983902. Tue 12/22 Garmin Indoor Cycling G 25479266226. Wed 12/23 Garmin Interval Conditioning G 25488757459.
@@ -2213,6 +2214,30 @@
 
 
 
+
+  // Fri 1/01 · Week 12 · Garmin Indoor Cycling G 25579899291. Typical Friday rest day; no Marchon card received.
+  SESSIONS.w12_fri = {
+    name: 'Indoor Cycling',
+    duration: 'Garmin 1/01 · start 10:21 AM PT · indoor cycling · 35:22 · no distance recorded · HR 104/121 · below Z1 9:56 · Z1 25:04 · Z2 0:22 · Z3–Z5 0 · 264 kcal · G 25579899291 · typical Friday rest day · no Marchon card received',
+    blocks: [
+      {
+        id: 'g', title: 'Garmin totals', meta: 'Indoor cycling · 35:22 · HR 104/121 · 264 kcal · G 25579899291',
+        cues: 'Garmin Indoor Cycling G 25579899291, start 10:21:04 AM PT (18:21:04 UTC). 35:22 (2122 s), 264 kcal (BMR 62). No distance recorded, so no pace or speed. HR avg 104 / max 121 / min 81 (chest strap, max HR 200). Zones from the HR stream on the chest-strap ranges (Z1 100-118, Z2 119-138, Z3 139-158, Z4 159-178, Z5 179+): below 100 9:56 - Z1 25:04 - Z2 0:22 - Z3 0 - Z4 0 - Z5 0. Garmin recorded one lap for the whole session. HR by 5-minute block (avg/max): 0-5 94/101; 5-10 96/105; 10-15 104/111; 15-20 106/114; 20-25 107/114; 25-30 110/120; 30-35 112/121; last seconds 113/116. No Marchon workout was attached, no Marchon card for Week 12 Friday is logged, and Friday is his usual rest day, so no prescription is invented. This was easy: avg HR 104 in Z1, max 121 just into Z2, nothing in Z3 or above, lighter than an easy-day target (RPE 4-5, low to mid 140s fine).',
+        sets: [
+          { id: 'l1', label: 'Lap 1 · whole session · 35:22 · no distance · HR 104/121', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b1', label: '0-5 min · HR avg 94 / max 101', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b2', label: '5-10 min · HR avg 96 / max 105', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b3', label: '10-15 min · HR avg 104 / max 111', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b4', label: '15-20 min · HR avg 106 / max 114', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b5', label: '20-25 min · HR avg 107 / max 114', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b6', label: '25-30 min · HR avg 110 / max 120', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b7', label: '30-35 min · HR avg 112 / max 121', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'b8', label: '35:00-35:22 · HR avg 113 / max 116', fields: ['time', 'avgHr', 'notes'] },
+          { id: 'gt', label: 'Totals · 35:22 · no distance · HR 104/121 · below Z1 9:56 · Z1 25:04 · Z2 0:22 · Z3–Z5 0 · 264 kcal', fields: ['time', 'avgHr', 'notes'] },
+        ],
+      },
+    ],
+  };
 
   // Thu 12/31 · Week 12 · Garmin Interval Conditioning G 25570978049. Watch workout is Hybrid Interval Conditioning.
   SESSIONS.w12_thu = {
